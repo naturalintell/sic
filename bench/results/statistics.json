@@ -1,0 +1,331 @@
+{
+ "seed": 3,
+ "altered_values": [
+  {
+   "altered": "classifier metric altered",
+   "group": "all",
+   "recall": 0.984,
+   "recall_ci": [
+    0.9763,
+    0.9892
+   ],
+   "caught": 1476,
+   "cases": 1500,
+   "recall_any_severity": 0.984,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 1500,
+   "false_alarm_ci": [
+    0.0,
+    0.0026
+   ]
+  },
+  {
+   "altered": "mean altered",
+   "group": "all",
+   "recall": 0.4932,
+   "recall_ci": [
+    0.4753,
+    0.5111
+   ],
+   "caught": 1476,
+   "cases": 2993,
+   "recall_any_severity": 0.4932,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 2993,
+   "false_alarm_ci": [
+    0.0,
+    0.0013
+   ]
+  },
+  {
+   "altered": "mean altered",
+   "group": "n<=100",
+   "recall": 0.3658,
+   "recall_ci": [
+    0.34,
+    0.3924
+   ],
+   "caught": 473,
+   "cases": 1293,
+   "recall_any_severity": 0.3658,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 1293,
+   "false_alarm_ci": [
+    0.0,
+    0.003
+   ]
+  },
+  {
+   "altered": "mean altered",
+   "group": "n<=30",
+   "recall": 0.757,
+   "recall_ci": [
+    0.7331,
+    0.7794
+   ],
+   "caught": 1000,
+   "cases": 1321,
+   "recall_any_severity": 0.757,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 1321,
+   "false_alarm_ci": [
+    0.0,
+    0.0029
+   ]
+  },
+  {
+   "altered": "mean altered",
+   "group": "n>100",
+   "recall": 0.0079,
+   "recall_ci": [
+    0.0027,
+    0.023
+   ],
+   "caught": 3,
+   "cases": 379,
+   "recall_any_severity": 0.0079,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 379,
+   "false_alarm_ci": [
+    0.0,
+    0.01
+   ]
+  },
+  {
+   "altered": "n altered",
+   "group": "all",
+   "recall": 0.5018,
+   "recall_ci": [
+    0.4839,
+    0.5197
+   ],
+   "caught": 1502,
+   "cases": 2993,
+   "recall_any_severity": 0.5018,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 2993,
+   "false_alarm_ci": [
+    0.0,
+    0.0013
+   ]
+  },
+  {
+   "altered": "n altered",
+   "group": "n<=100",
+   "recall": 0.3921,
+   "recall_ci": [
+    0.3659,
+    0.419
+   ],
+   "caught": 507,
+   "cases": 1293,
+   "recall_any_severity": 0.3921,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 1293,
+   "false_alarm_ci": [
+    0.0,
+    0.003
+   ]
+  },
+  {
+   "altered": "n altered",
+   "group": "n<=30",
+   "recall": 0.7525,
+   "recall_ci": [
+    0.7285,
+    0.775
+   ],
+   "caught": 994,
+   "cases": 1321,
+   "recall_any_severity": 0.7525,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 1321,
+   "false_alarm_ci": [
+    0.0,
+    0.0029
+   ]
+  },
+  {
+   "altered": "n altered",
+   "group": "n>100",
+   "recall": 0.0026,
+   "recall_ci": [
+    0.0005,
+    0.0148
+   ],
+   "caught": 1,
+   "cases": 379,
+   "recall_any_severity": 0.0026,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 379,
+   "false_alarm_ci": [
+    0.0,
+    0.01
+   ]
+  },
+  {
+   "altered": "p-value altered",
+   "group": "all",
+   "recall": 0.2917,
+   "recall_ci": [
+    0.2567,
+    0.3293
+   ],
+   "caught": 175,
+   "cases": 600,
+   "recall_any_severity": 0.9167,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 600,
+   "false_alarm_ci": [
+    0.0,
+    0.0064
+   ]
+  },
+  {
+   "altered": "percentage altered",
+   "group": "all",
+   "recall": 0.9827,
+   "recall_ci": [
+    0.9747,
+    0.9881
+   ],
+   "caught": 1474,
+   "cases": 1500,
+   "recall_any_severity": 0.9827,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 1500,
+   "false_alarm_ci": [
+    0.0,
+    0.0026
+   ]
+  },
+  {
+   "altered": "sd altered",
+   "group": "all",
+   "recall": 0.3328,
+   "recall_ci": [
+    0.3161,
+    0.3499
+   ],
+   "caught": 996,
+   "cases": 2993,
+   "recall_any_severity": 0.3328,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 2993,
+   "false_alarm_ci": [
+    0.0,
+    0.0013
+   ]
+  },
+  {
+   "altered": "sd altered",
+   "group": "n<=100",
+   "recall": 0.2258,
+   "recall_ci": [
+    0.2039,
+    0.2494
+   ],
+   "caught": 292,
+   "cases": 1293,
+   "recall_any_severity": 0.2258,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 1293,
+   "false_alarm_ci": [
+    0.0,
+    0.003
+   ]
+  },
+  {
+   "altered": "sd altered",
+   "group": "n<=30",
+   "recall": 0.5276,
+   "recall_ci": [
+    0.5007,
+    0.5544
+   ],
+   "caught": 697,
+   "cases": 1321,
+   "recall_any_severity": 0.5276,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 1321,
+   "false_alarm_ci": [
+    0.0,
+    0.0029
+   ]
+  },
+  {
+   "altered": "sd altered",
+   "group": "n>100",
+   "recall": 0.0185,
+   "recall_ci": [
+    0.009,
+    0.0376
+   ],
+   "caught": 7,
+   "cases": 379,
+   "recall_any_severity": 0.0185,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 379,
+   "false_alarm_ci": [
+    0.0,
+    0.01
+   ]
+  },
+  {
+   "altered": "table total altered",
+   "group": "all",
+   "recall": 0.98,
+   "recall_ci": [
+    0.9716,
+    0.986
+   ],
+   "caught": 1470,
+   "cases": 1500,
+   "recall_any_severity": 0.98,
+   "false_alarms_any_severity": 0,
+   "false_alarms": 0,
+   "clean": 1500,
+   "false_alarm_ci": [
+    0.0,
+    0.0026
+   ]
+  }
+ ],
+ "lean": {
+  "certificates": 326,
+  "accepted": 325,
+  "skipped": [
+   {
+    "check": "stats.grim",
+    "reason": "N*items = 122 is too large for 2 decimals; a pass means nothing",
+    "times": 59
+   },
+   {
+    "check": "ml.metrics",
+    "reason": "item 301: \"0.827\" could be a fraction or a percentage next to the other values: write \"0.827%\" or \"82.69999999999999%\""
+   }
+  ]
+ },
+ "pizza": {
+  "tests": 27,
+  "impossible_by_independent_calculation": 12,
+  "caught": 12,
+  "possible": 15,
+  "flagged_though_possible": 0
+ }
+}

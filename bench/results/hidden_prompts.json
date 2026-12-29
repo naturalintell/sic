@@ -1,0 +1,36 @@
+{
+ "with hidden prompt": {
+  "text.hidden_prompt": {
+   "hits": 18,
+   "of": 18,
+   "rate": 1.0,
+   "ci95": [
+    0.8241,
+    1
+   ]
+  },
+  "by_check": {
+   "text.hidden_prompt high": 18,
+   "text.hidden_text low": 1,
+   "text.hidden_text medium": 1
+  },
+  "unreadable": [],
+  "missed": []
+ },
+ "ordinary": {
+  "text.hidden_prompt": {
+   "hits": 0,
+   "of": 196,
+   "rate": 0.0,
+   "ci95": [
+    0,
+    0.0192
+   ]
+  },
+  "by_check": {
+   "text.hidden_text low": 6,
+   "text.hidden_text medium": 3
+  },
+  "unreadable": []
+ }
+}

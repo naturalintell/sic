@@ -1,0 +1,7 @@
+target/
+bin/
+lean/.lake/
+*.pyc
+__pycache__/
+.DS_Store
+/bench/data/

@@ -1,0 +1,31 @@
+# Real terms that the synonym expansion in terms.txt would otherwise produce.
+# Collected from clean development articles (bench/PROTOCOL.md), then read one by one.
+nervous system
+sensory system
+resistant cell
+environmental change
+closest neighbor
+psychological well-being
+psychological wellbeing
+emotional well-being
+emotional wellbeing
+information mining
+information collection
+information index
+brain network
+brain system
+heat exchange
+heat conduction
+thermal conduction
+active power
+dynamic power
+dynamic strength
+dynamic energy
+motor strength
+working framework
+preparing data
+advanced cell
+online media
+picture recognition
+market rivalry
+bar diagram

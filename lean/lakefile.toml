@@ -1,0 +1,10 @@
+name = "sic"
+version = "0.2.0"
+defaultTargets = ["Sic"]
+
+[[lean_lib]]
+name = "Sic"
+
+[[lean_exe]]
+name = "oracle"
+root = "Oracle"

@@ -1,0 +1,14 @@
+name: New check
+description: Something Sic should catch
+labels: [new check]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: "What should it catch?", description: An invented example with the wrong value and the right one helps most }
+    validations: { required: true }
+  - type: input
+    id: field
+    attributes: { label: Field, placeholder: "Psychology, chemistry, art history…" }
+  - type: textarea
+    id: source
+    attributes: { label: Known method or source, description: A paper, tool or article that describes it }

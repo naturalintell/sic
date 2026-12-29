@@ -1,0 +1,22 @@
+name: False alarm
+description: Sic flagged something that is correct
+labels: [false alarm]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out the names of people and papers. A small example that shows the same result is ideal.
+  - type: input
+    id: check
+    attributes: { label: Check, placeholder: stats.grim }
+    validations: { required: true }
+  - type: textarea
+    id: input
+    attributes: { label: What you gave it, description: The command and the smallest input that shows the problem, render: bash }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Why it is correct }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version, placeholder: sic --version }

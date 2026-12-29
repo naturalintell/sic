@@ -1,0 +1,11 @@
+name: Bug
+description: Sic crashes, or gives a wrong or confusing answer
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: The command and its output, render: bash }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version and system, placeholder: "sic 0.2.0, macOS 15" }

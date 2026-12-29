@@ -1,0 +1,529 @@
+{
+ "structured": {
+  "pairs": 68,
+  "caught": {
+   "hits": 64,
+   "of": 68,
+   "rate": 0.9412,
+   "ci95": [
+    0.8583,
+    0.9769
+   ]
+  },
+  "caught_medium_up": {
+   "hits": 58,
+   "of": 68,
+   "rate": 0.8529,
+   "ci95": [
+    0.75,
+    0.9181
+   ]
+  },
+  "clean_flagged": {
+   "hits": 5,
+   "of": 68,
+   "rate": 0.0735,
+   "ci95": [
+    0.0318,
+    0.1609
+   ]
+  },
+  "clean_flagged_medium_up": {
+   "hits": 3,
+   "of": 68,
+   "rate": 0.0441,
+   "ci95": [
+    0.0151,
+    0.1219
+   ]
+  }
+ },
+ "by_kind": {
+  "math.arithmetic": {
+   "pairs": 4,
+   "caught": 3,
+   "caught_medium_up": 3,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 0
+  },
+  "math.counterexample": {
+   "pairs": 4,
+   "caught": 4,
+   "caught_medium_up": 4,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 0
+  },
+  "chem.exact_mass": {
+   "pairs": 4,
+   "caught": 4,
+   "caught_medium_up": 3,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 0
+  },
+  "chem.elemental_analysis": {
+   "pairs": 4,
+   "caught": 4,
+   "caught_medium_up": 4,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 0
+  },
+  "phys.solar_cell": {
+   "pairs": 4,
+   "caught": 4,
+   "caught_medium_up": 2,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 0
+  },
+  "phys.thermoelectric": {
+   "pairs": 4,
+   "caught": 4,
+   "caught_medium_up": 4,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 0
+  },
+  "phys.limit": {
+   "pairs": 4,
+   "caught": 3,
+   "caught_medium_up": 3,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 1
+  },
+  "phys.dimensions": {
+   "pairs": 4,
+   "caught": 4,
+   "caught_medium_up": 4,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 0
+  },
+  "arts.anachronism": {
+   "pairs": 4,
+   "caught": 4,
+   "caught_medium_up": 4,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 0
+  },
+  "arts.provenance": {
+   "pairs": 4,
+   "caught": 4,
+   "caught_medium_up": 4,
+   "clean_flagged": 3,
+   "clean_flagged_medium_up": 2,
+   "input_refused": 0
+  },
+  "ml.metrics": {
+   "pairs": 4,
+   "caught": 4,
+   "caught_medium_up": 4,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 0
+  },
+  "ml.lead": {
+   "pairs": 4,
+   "caught": 4,
+   "caught_medium_up": 2,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 0
+  },
+  "stats.correlation_matrix": {
+   "pairs": 4,
+   "caught": 4,
+   "caught_medium_up": 4,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 0
+  },
+  "stats.regression": {
+   "pairs": 4,
+   "caught": 4,
+   "caught_medium_up": 4,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 0
+  },
+  "stats.interval": {
+   "pairs": 4,
+   "caught": 2,
+   "caught_medium_up": 1,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 1
+  },
+  "graph.review_ring": {
+   "pairs": 4,
+   "caught": 4,
+   "caught_medium_up": 4,
+   "clean_flagged": 2,
+   "clean_flagged_medium_up": 1,
+   "input_refused": 0
+  },
+  "text.quote": {
+   "pairs": 4,
+   "caught": 4,
+   "caught_medium_up": 4,
+   "clean_flagged": 0,
+   "clean_flagged_medium_up": 0,
+   "input_refused": 0
+  }
+ },
+ "detail": [
+  {
+   "id": "b2.math.arithmetic.1",
+   "bad": null,
+   "clean": null
+  },
+  {
+   "id": "b2.math.arithmetic.2",
+   "bad": "medium",
+   "clean": null
+  },
+  {
+   "id": "b2.math.arithmetic.3",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.math.arithmetic.4",
+   "bad": "medium",
+   "clean": null
+  },
+  {
+   "id": "b2.math.counterexample.1",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.math.counterexample.2",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.math.counterexample.3",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.math.counterexample.4",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.chem.exact_mass.1",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.chem.exact_mass.2",
+   "bad": "low",
+   "clean": null
+  },
+  {
+   "id": "b2.chem.exact_mass.3",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.chem.exact_mass.4",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.chem.elemental_analysis.1",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.chem.elemental_analysis.2",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.chem.elemental_analysis.3",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.chem.elemental_analysis.4",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.solar_cell.1",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.solar_cell.2",
+   "bad": "low",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.solar_cell.3",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.solar_cell.4",
+   "bad": "low",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.thermoelectric.1",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.thermoelectric.2",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.thermoelectric.3",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.thermoelectric.4",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.limit.1",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.limit.2",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.limit.3",
+   "bad": null,
+   "clean": null,
+   "error": [
+    "value \"0.61\" could be a fraction or a percentage: write \"61%\" or \"0.61%\"",
+    "value \"0.47\" could be a fraction or a percentage: write \"47%\" or \"0.47%\""
+   ]
+  },
+  {
+   "id": "b2.phys.limit.4",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.dimensions.1",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.dimensions.2",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.dimensions.3",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.phys.dimensions.4",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.arts.anachronism.1",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.arts.anachronism.2",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.arts.anachronism.3",
+   "bad": "medium",
+   "clean": null
+  },
+  {
+   "id": "b2.arts.anachronism.4",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.arts.provenance.1",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.arts.provenance.2",
+   "bad": "medium",
+   "clean": "low"
+  },
+  {
+   "id": "b2.arts.provenance.3",
+   "bad": "medium",
+   "clean": "medium"
+  },
+  {
+   "id": "b2.arts.provenance.4",
+   "bad": "high",
+   "clean": "medium"
+  },
+  {
+   "id": "b2.ml.metrics.1",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.ml.metrics.2",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.ml.metrics.3",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.ml.metrics.4",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.ml.lead.1",
+   "bad": "low",
+   "clean": null
+  },
+  {
+   "id": "b2.ml.lead.2",
+   "bad": "medium",
+   "clean": null
+  },
+  {
+   "id": "b2.ml.lead.3",
+   "bad": "low",
+   "clean": null
+  },
+  {
+   "id": "b2.ml.lead.4",
+   "bad": "medium",
+   "clean": null
+  },
+  {
+   "id": "b2.stats.correlation_matrix.1",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.stats.correlation_matrix.2",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.stats.correlation_matrix.3",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.stats.correlation_matrix.4",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.stats.regression.1",
+   "bad": "medium",
+   "clean": null
+  },
+  {
+   "id": "b2.stats.regression.2",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.stats.regression.3",
+   "bad": "medium",
+   "clean": null
+  },
+  {
+   "id": "b2.stats.regression.4",
+   "bad": "medium",
+   "clean": null
+  },
+  {
+   "id": "b2.stats.interval.1",
+   "bad": "low",
+   "clean": null
+  },
+  {
+   "id": "b2.stats.interval.2",
+   "bad": null,
+   "clean": null
+  },
+  {
+   "id": "b2.stats.interval.3",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.stats.interval.4",
+   "bad": null,
+   "clean": null,
+   "error": [
+    "bad input for stats.interval. Example: {\"estimate\":\"1.45\",\"lower\":\"1.10\",\"upper\":\"1.52\",\"p\":\"0.03\",\"ratio\":true}: not a decimal: \"<0.001\"",
+    "bad input for stats.interval. Example: {\"estimate\":\"1.45\",\"lower\":\"1.10\",\"upper\":\"1.52\",\"p\":\"0.03\",\"ratio\":true}: not a decimal: \"<0.001\""
+   ]
+  },
+  {
+   "id": "b2.graph.review_ring.1",
+   "bad": "high",
+   "clean": null
+  },
+  {
+   "id": "b2.graph.review_ring.2",
+   "bad": "medium",
+   "clean": null
+  },
+  {
+   "id": "b2.graph.review_ring.3",
+   "bad": "medium",
+   "clean": "medium"
+  },
+  {
+   "id": "b2.graph.review_ring.4",
+   "bad": "medium",
+   "clean": "low"
+  },
+  {
+   "id": "b2.text.quote.1",
+   "bad": "medium",
+   "clean": null
+  },
+  {
+   "id": "b2.text.quote.2",
+   "bad": "medium",
+   "clean": null
+  },
+  {
+   "id": "b2.text.quote.3",
+   "bad": "medium",
+   "clean": null
+  },
+  {
+   "id": "b2.text.quote.4",
+   "bad": "high",
+   "clean": null
+  }
+ ]
+}

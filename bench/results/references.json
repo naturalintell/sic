@@ -1,0 +1,60 @@
+{
+ "split": "test",
+ "seed": 3,
+ "real": {
+  "status": {
+   "real": {
+    "ok": 295,
+    "exists_not_in_crossref": 3,
+    "title_differs": 1,
+    "id_not_found": 1
+   }
+  },
+  "findings": {
+   "real": {
+    "low": 2
+   }
+  },
+  "skipped": []
+ },
+ "planted": {
+  "status": {
+   "untouched": {
+    "ok": 20
+   },
+   "swapped": {
+    "id_points_elsewhere": 20
+   },
+   "invented_doi": {
+    "id_not_found": 20
+   },
+   "invented_title": {
+    "no_match": 20
+   }
+  },
+  "findings": {
+   "swapped": {
+    "high": 20
+   },
+   "invented_doi": {
+    "low": 20
+   },
+   "invented_title": {
+    "low": 20
+   }
+  },
+  "skipped": []
+ },
+ "whole_lists": {
+  "papers": 10,
+  "status": {
+   "ok": 422,
+   "unchecked": 8,
+   "title_differs": 1,
+   "no_match": 19
+  },
+  "findings": {
+   "low": 20
+  }
+ }
+}

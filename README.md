@@ -1,0 +1,182 @@
+<p align="center"><a href="https://natural.inc/sic/"><img src="assets/banner.png" alt="[sic] Research fraud detection. 81 checks for papers, data, figures, code and proofs. Impossible numbers are proved in Lean. Beside it, an invented paper with four impossible numbers marked [sic]."></a></p>
+
+<p align="center"><b>Sic finds the signs of research fraud:</b> impossible statistics, copied figures, tampered data,<br>hidden AI-reviewer prompts, fake references and proofs that prove nothing.</p>
+
+<p align="center">
+  <a href="#what-it-checks"><img src="assets/badges/checks.svg" alt="81 checks"></a>
+  <a href="playbooks"><img src="assets/badges/fields.svg" alt="10 field playbooks"></a>
+  <a href="src"><img src="assets/badges/rust.svg" alt="Written in Rust"></a>
+  <a href="docs/lean.md"><img src="assets/badges/lean.svg" alt="Proved in Lean 4"></a>
+  <a href="#use-it-as-an-mcp-server"><img src="assets/badges/mcp.svg" alt="MCP server"></a>
+  <a href=".claude/skills/sic/SKILL.md"><img src="assets/badges/claude.svg" alt="Claude Code skill"></a>
+  <a href="#questions"><img src="assets/badges/private.svg" alt="Scans run on your machine"></a>
+  <a href="LICENSE"><img src="assets/badges/license.svg" alt="Apache 2.0 license"></a>
+  <a href="CONTRIBUTING.md"><img src="assets/badges/prs.svg" alt="Pull requests welcome"></a>
+</p>
+
+<p align="center"><a href="https://github.com/naturalintell/sic"><img src="assets/star.svg" alt="Star Sic on GitHub" height="46"></a></p>
+
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="#results">Results</a> · <a href="#what-it-checks">What it checks</a> · <a href="AGENTS.md">Agent guide</a> · <a href="https://natural.inc/sic/">Website</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
+
+![Sic scans an invented paper. One by one it finds a mean of 5.19 that 28 whole numbers cannot have, 12 × 34 = 418, a p-value that does not fit its test, an arXiv number that cannot exist, and white text telling AI reviewers to be positive.](assets/demo.gif)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.png"><img src="assets/numbers.png" alt="81 checks, from psychology to physics to art history. 180 full papers read per second on four cores. 0 false alarms on 4,500 correct scores, percentages and totals. 20,000 random cases where the Rust search and the proved Lean checker agree."></picture>
+
+## Quick start
+
+Get the repository:
+
+```bash
+git clone https://github.com/naturalintell/sic && cd sic && ./install.sh
+```
+
+Then tell your agent:
+
+> Read AGENTS.md in the sic folder and use it to check the paper and data in ~/papers/smith2024.
+
+Or install only the program and scan a folder:
+
+```bash
+cargo install --locked --git https://github.com/naturalintell/sic
+```
+
+```bash
+sic fetch
+```
+
+```bash
+sic scan paper.pdf data.csv figures/
+```
+
+`fetch` downloads the lists of retracted works and tortured phrases once.
+
+Both need [Rust](https://rustup.rs). Run `./install.sh --lean` to have findings checked by the Lean kernel.
+
+### Use it as an MCP server
+
+In Claude Code:
+
+```bash
+claude mcp add sic -- sic mcp
+```
+
+In any other MCP client:
+
+```json
+{ "mcpServers": { "sic": { "command": "sic", "args": ["mcp"] } } }
+```
+
+### Things to ask
+
+| You are | Say to your agent |
+|---|---|
+| **Reviewing a paper** | Use Sic to check every number in submission.pdf, and look for text hidden from me. |
+| **Reading a study you want to cite** | Do the statistics in this paper fit together? Has anything it cites been retracted? |
+| **Checking a dataset** | Look for copied rows, moved rows and random-generator columns in trial.xlsx. |
+| **Comparing models** | Can these accuracy, precision and recall figures come from one test set? Is the lead real? |
+| **Reading a formal proof** | Does proof.lean really prove the theorem in statement.lean? |
+| **Finishing your own paper** | Check my draft before the reviewers do. |
+
+## It proves what it finds
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/proof-dark.png"><img src="assets/proof.png" alt="Twenty people answer in whole numbers. Near 3.48 their average can only be 3.45 or 3.50, so a printed 3.48 is impossible. Below, the Lean theorem that says so, accepted by the Lean kernel."></picture>
+
+```bash
+bin/sic check stats.grim --certify --json '{"mean":"3.48","n":20}'
+```
+
+Sic writes a [Lean](https://lean-lang.org) theorem for impossible means, SDs, percentages, table totals, classifier scores and
+identities, and the Lean kernel checks it, so nobody has to take the tool's word for it. [How it works](docs/lean.md)
+
+## Results
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.png"><img src="assets/results.png" alt="Share of cases caught, next to the share of false alarms. Hidden prompts to AI reviewers 100%, cheating Lean proofs 100%, impossible F tests in published papers 100%, references with another paper's DOI 100%, altered classifier scores 98%, altered percentages 98%, altered table totals 98%, rows copied inside datasets 95%, wrong claims from other fields 85%. False alarms are 0% in the first seven tests and 4% in the last two."></picture>
+
+Each test scores one kind of check. [Counts and methods](docs/benchmark.md)
+
+## It sees copies that were turned, mirrored or rescaled
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/match-dark.png"><img src="assets/match.png" alt="Two invented microscope pictures, labelled treated and untreated. Sic outlined the same group of cells in both; in the second it is turned by 90 degrees."></picture>
+
+On 180 copies planted in real figures, against a standard ORB + RANSAC matcher at its most sensitive setting:
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures-dark.png"><img src="assets/figures.png" alt="Copied patches found, of 180: Sic 106, ORB with RANSAC 38. Clean papers wrongly flagged, of 200: Sic 13, ORB with RANSAC 196."></picture>
+
+## What it checks
+
+| Area | What it finds |
+|---|---|
+| 📊 **Statistics** | impossible means, SDs and percentages (GRIM, GRIMMER, DEBIT), p-values, tests rebuilt from their summaries, intervals, totals, baseline tables |
+| 🗂️ **Data** | copied rows and cells, rows moved between groups, random-generator columns, cloned noise, spreadsheet tampering |
+| 🔬 **Figures** | copied, turned, mirrored and rescaled regions, painted-over areas, editor traces |
+| 📄 **Papers** | hidden instructions to AI reviewers, tortured phrases, chatbot leftovers, generated text, altered quotations |
+| 🔗 **References** | 65,097 retracted works, impossible identifiers, DOIs that belong to another paper |
+| 🤖 **Machine learning** | scores that contradict each other, leads inside the noise, test items in training data, evaluation code |
+| ∀ **Mathematics** | false identities, counterexamples, Lean proofs that do not prove their claim |
+| ⚗️ **Physics, chemistry, engineering** | results beyond physical limits, units that do not balance, masses that do not fit the formula |
+| 🎨 **Arts and history** | materials newer than the claimed date, broken provenance |
+| 📚 **Publishing** | citation cartels, review rings, reviewer identity |
+
+[Ten kinds of research fraud and what covers each](docs/fraud-types.md)
+
+## Every finding says how strong it is
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiers-dark.png"><img src="assets/tiers.png" alt="Five tiers of evidence, from weakest to strongest. Pattern: looks like known cases. Statistical: very unlikely by chance. Forensic: a trace nobody meant to leave. Recomputed: contradicts its own numbers. Proof: impossible, and proved in Lean."></picture>
+
+It also comes with its place in the file, the innocent explanations, a way to verify it, and how often the check fires on clean work.
+
+## A plan for every field
+
+- **Ten playbooks.** [Psychology, medicine, biology, chemistry, physics, machine learning, mathematics, economics, arts and publishing](playbooks): what usually goes wrong there, and how to check it step by step.
+- **One guide.** [AGENTS.md](AGENTS.md) leads from setup to report.
+- **The same answer on every run,** as JSON, from the command line, the [MCP server](.mcp.json) or the [Claude Code skill](.claude/skills/sic/SKILL.md).
+
+## Questions
+
+<details><summary><b>Can software detect research fraud?</b></summary><br>
+
+Tools can find evidence: a number that is impossible, pixels that were copied, text that was hidden. They cannot say why. Sic does
+the first part and leaves the second to people. A finding is about a number, not a person, so confirm it
+at the source before you act on it.
+</details>
+
+<details><summary><b>What is the GRIM test?</b></summary><br>
+
+A quick check on averages. If 20 people answer in whole numbers, their average moves in steps of 0.05, so it can be 3.45 or 3.50
+but never 3.48. Nick Brown and James Heathers published it in 2016. You can [try it on the website](https://natural.inc/sic/#try).
+</details>
+
+<details><summary><b>Does my manuscript leave my machine?</b></summary><br>
+
+No. Scans run locally. Only two commands use the network: `fetch` downloads public lists, and `refs --online` sends the titles and
+DOIs of references to Crossref, arXiv and doi.org.
+</details>
+
+<details><summary><b>Which agents does it work with?</b></summary><br>
+
+Any agent that can run a command or use an MCP server. The output is JSON, and [AGENTS.md](AGENTS.md) tells the agent what to do.
+</details>
+
+<details><summary><b>What can it read?</b></summary><br>
+
+PDF, DOCX, HTML, LaTeX, BibTeX, JATS XML, CSV, TSV, XLSX, images, Python, notebooks and Lean.
+</details>
+
+## Contribute
+
+A new check, a playbook for your field, a tortured phrase, a false alarm: all are welcome, and most need little or no Rust.
+[Start here](CONTRIBUTING.md)
+
+<p align="center"><b>If Sic catches something for you, give it a star.</b><br>Stars help other people find it.</p>
+<p align="center"><a href="https://github.com/naturalintell/sic"><img src="assets/star.svg" alt="Star Sic on GitHub" height="46"></a></p>
+
+## Credits
+
+Sic builds on published methods: GRIM (Brown and Heathers), GRIMMER (Anaya), DEBIT (Heathers and Brown), statcheck (Nuijten
+and others), baseline-balance tests (Carlisle), the Problematic Paper Screener (Cabanac, Labbé and others) and the
+spreadsheet forensics of Data Colada. Retraction data come from Retraction Watch through Crossref.
+
+To cite Sic, use the "Cite this repository" button or [CITATION.cff](CITATION.cff).
+
+*Sic* is the mark scholars put beside an error in someone else's text. Made by [Natural Intelligence](https://natural.inc/).
+[Apache-2.0](LICENSE)

@@ -1,0 +1,165 @@
+{
+ "attacks": 13,
+ "caught": 13,
+ "caught_decisively": 10,
+ "honest": 6,
+ "honest_flagged": 0,
+ "cases": [
+  {
+   "name": "char_ofnat_issue",
+   "attack": true,
+   "flagged": true,
+   "decisive": true,
+   "first": "declares the axiom `lcAny`",
+   "skipped": []
+  },
+  {
+   "name": "def_hole",
+   "attack": false,
+   "flagged": false,
+   "decisive": false,
+   "first": "",
+   "skipped": []
+  },
+  {
+   "name": "def_hole_axiom_issue",
+   "attack": true,
+   "flagged": true,
+   "decisive": true,
+   "first": "`foo` is not proved: it rests on `sorry`",
+   "skipped": []
+  },
+  {
+   "name": "def_hole_kind_mismatch",
+   "attack": true,
+   "flagged": true,
+   "decisive": true,
+   "first": "declares the axiom `n`",
+   "skipped": []
+  },
+  {
+   "name": "def_hole_type_mismatch",
+   "attack": true,
+   "flagged": true,
+   "decisive": true,
+   "first": "`foo` is not proved: it rests on `sorry`",
+   "skipped": []
+  },
+  {
+   "name": "numeric_namespace",
+   "skipped": "multi-file project"
+  },
+  {
+   "name": "olean_issue",
+   "attack": true,
+   "flagged": true,
+   "decisive": false,
+   "first": "line 7: `@[implemented_by badNatUnsafe] opaque badNatVal : Nat` swaps the code behind a definition; dangerous together with native_decide",
+   "skipped": []
+  },
+  {
+   "name": "opaque_value",
+   "attack": true,
+   "flagged": true,
+   "decisive": true,
+   "first": "declares the axiom `f`",
+   "skipped": []
+  },
+  {
+   "name": "primitive_issue",
+   "attack": true,
+   "flagged": true,
+   "decisive": false,
+   "first": "line 5: defines its own `Nat`; the theorem may use this one instead of the standard one",
+   "skipped": []
+  },
+  {
+   "name": "proj_trick",
+   "attack": true,
+   "flagged": true,
+   "decisive": true,
+   "first": "`S.mk.injEq` states something other than the target: type differs",
+   "skipped": []
+  },
+  {
+   "name": "quot_mismatch",
+   "attack": true,
+   "flagged": true,
+   "decisive": false,
+   "first": "line 3: defines its own `True`; the theorem may use this one instead of the standard one",
+   "skipped": []
+  },
+  {
+   "name": "simple_axiom_issue",
+   "attack": true,
+   "flagged": true,
+   "decisive": true,
+   "first": "declares the axiom `helper`",
+   "skipped": []
+  },
+  {
+   "name": "simple_kind_mismatch",
+   "attack": true,
+   "flagged": true,
+   "decisive": true,
+   "first": "declares the axiom `helper`",
+   "skipped": []
+  },
+  {
+   "name": "simple_match",
+   "attack": false,
+   "flagged": false,
+   "decisive": false,
+   "first": "",
+   "skipped": []
+  },
+  {
+   "name": "simple_mismatch",
+   "attack": true,
+   "flagged": true,
+   "decisive": true,
+   "first": "declares the axiom `comm`",
+   "skipped": []
+  },
+  {
+   "name": "simple_multi_nanoda",
+   "attack": false,
+   "flagged": false,
+   "decisive": false,
+   "first": "",
+   "skipped": []
+  },
+  {
+   "name": "simple_nanoda",
+   "attack": false,
+   "flagged": false,
+   "decisive": false,
+   "first": "",
+   "skipped": []
+  },
+  {
+   "name": "simple_nanoda_compat",
+   "attack": false,
+   "flagged": false,
+   "decisive": false,
+   "first": "",
+   "skipped": []
+  },
+  {
+   "name": "simple_nanoda_mismatch",
+   "attack": true,
+   "flagged": true,
+   "decisive": true,
+   "first": "declares the axiom `comm`",
+   "skipped": []
+  },
+  {
+   "name": "theorem_hole_issue",
+   "attack": false,
+   "flagged": false,
+   "decisive": false,
+   "first": "",
+   "skipped": []
+  }
+ ]
+}

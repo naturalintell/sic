@@ -1,0 +1,71 @@
+[
+ {
+  "check": "stats.grimmer",
+  "input": {
+   "label": "Table 1, snack group, trust",
+   "mean": "5.19",
+   "sd": "1.34",
+   "n": 28,
+   "items": 1,
+   "min": 1,
+   "max": 7
+  }
+ },
+ {
+  "check": "ml.metrics",
+  "input": {
+   "label": "Table 3",
+   "positives": 300,
+   "negatives": 400,
+   "accuracy": "0.914",
+   "precision": "0.90",
+   "recall": "0.95"
+  }
+ },
+ {
+  "check": "math.counterexample",
+  "input": {
+   "label": "Lemma 2",
+   "claim": "n^2 + n + 41 is prime",
+   "vars": {
+    "n": [
+     0,
+     100
+    ]
+   }
+  }
+ },
+ {
+  "check": "phys.limit",
+  "input": {
+   "label": "engine",
+   "kind": "carnot",
+   "value": "72%",
+   "t_hot_k": 600,
+   "t_cold_k": 300
+  }
+ },
+ {
+  "check": "arts.anachronism",
+  "input": {
+   "label": "Portrait of a man",
+   "claimed_year": 1650,
+   "found": [
+    "titanium white",
+    "lead white"
+   ]
+  }
+ },
+ {
+  "check": "stats.grimmer",
+  "input": {
+   "label": "Table 1, control, trust (this one is fine)",
+   "mean": "4.18",
+   "sd": "1.19",
+   "n": 28,
+   "items": 1,
+   "min": 1,
+   "max": 7
+  }
+ }
+]

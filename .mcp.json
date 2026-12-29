@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "sic": { "command": "./bin/sic", "args": ["mcp"] }
+  }
+}

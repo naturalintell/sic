@@ -1,0 +1,3894 @@
+[
+ {
+  "id": "math.arithmetic.1",
+  "kind": "math.arithmetic",
+  "field": "survey methodology",
+  "bad": {
+   "text": "Across the three waves we recruited 12408 + 9367 + 15291 = 37056 respondents, all aged 18 or over."
+  },
+  "clean": {
+   "text": "Across the three waves we recruited 12408 + 9367 + 15291 = 37066 respondents, all aged 18 or over."
+  },
+  "why": "The three waves sum to 37066, not 37056 (a dropped carry)."
+ },
+ {
+  "id": "math.arithmetic.2",
+  "kind": "math.arithmetic",
+  "field": "finite fields",
+  "bad": {
+   "text": "Since the modulus 10001 is prime, every nonzero residue has an inverse and Algorithm 2 terminates."
+  },
+  "clean": {
+   "text": "Since the modulus 10007 is prime, every nonzero residue has an inverse and Algorithm 2 terminates."
+  },
+  "why": "10001 = 73 * 137 is composite, whereas 10007 is prime."
+ },
+ {
+  "id": "math.arithmetic.3",
+  "kind": "math.arithmetic",
+  "field": "probability",
+  "bad": {
+   "text": "Adding the two tail contributions gives 1/3 + 1/7 = 11/21, which is still below 3/5."
+  },
+  "clean": {
+   "text": "Adding the two tail contributions gives 1/3 + 1/7 = 10/21, which is still below 3/5."
+  },
+  "why": "1/3 + 1/7 = 7/21 + 3/21 = 10/21, not 11/21."
+ },
+ {
+  "id": "math.arithmetic.4",
+  "kind": "math.arithmetic",
+  "field": "coding theory",
+  "bad": {
+   "text": "There are 3^7 = 2178 ternary words of length 7, so exhaustive decoding is feasible on a laptop."
+  },
+  "clean": {
+   "text": "There are 3^7 = 2187 ternary words of length 7, so exhaustive decoding is feasible on a laptop."
+  },
+  "why": "3^7 = 2187; the bad text transposes the last two digits."
+ },
+ {
+  "id": "math.arithmetic.5",
+  "kind": "math.arithmetic",
+  "field": "hospital epidemiology",
+  "bad": {
+   "text": "With 1250 admissions over the study year the mean rate was 1250 / 365 = 3.92 per day (Table 2)."
+  },
+  "clean": {
+   "text": "With 1250 admissions over the study year the mean rate was 1250 / 365 = 3.42 per day (Table 2)."
+  },
+  "why": "1250/365 = 3.4247, which prints as 3.42 and cannot be 3.92."
+ },
+ {
+  "id": "math.counterexample.1",
+  "kind": "math.counterexample",
+  "field": "number theory",
+  "bad": {
+   "claim": "2^(2^n) + 1 is prime",
+   "vars": {
+    "n": [
+     0,
+     5
+    ]
+   }
+  },
+  "clean": {
+   "claim": "2^(2^n) + 1 is prime",
+   "vars": {
+    "n": [
+     0,
+     4
+    ]
+   }
+  },
+  "why": "Euler: the fifth Fermat number 2^32 + 1 = 641 * 6700417 is composite, while F0 to F4 are all prime."
+ },
+ {
+  "id": "math.counterexample.2",
+  "kind": "math.counterexample",
+  "field": "algorithm analysis",
+  "bad": {
+   "claim": "2^n > n^3",
+   "vars": {
+    "n": [
+     2,
+     40
+    ]
+   }
+  },
+  "clean": {
+   "claim": "2^n > n^3",
+   "vars": {
+    "n": [
+     10,
+     40
+    ]
+   }
+  },
+  "why": "2^n <= n^3 for every n from 2 to 9 (e.g. 512 < 729 at n = 9); the inequality holds from n = 10 on."
+ },
+ {
+  "id": "math.counterexample.3",
+  "kind": "math.counterexample",
+  "field": "real algebraic geometry",
+  "bad": {
+   "claim": "x^4*y^2 + x^2*y^4 + 1 >= 3.2*x^2*y^2",
+   "vars": {
+    "x": [
+     -3,
+     3
+    ],
+    "y": [
+     -3,
+     3
+    ]
+   },
+   "domain": "real"
+  },
+  "clean": {
+   "claim": "x^4*y^2 + x^2*y^4 + 1 >= 3*x^2*y^2",
+   "vars": {
+    "x": [
+     -3,
+     3
+    ],
+    "y": [
+     -3,
+     3
+    ]
+   },
+   "domain": "real"
+  },
+  "why": "By AM-GM the Motzkin inequality holds with constant 3 with equality at |x| = |y| = 1, so 3.2 fails there (3 < 3.2)."
+ },
+ {
+  "id": "math.counterexample.4",
+  "kind": "math.counterexample",
+  "field": "algebraic identities",
+  "bad": {
+   "claim": "(a^2 + b^2)*(c^2 + d^2) = (a*c + b*d)^2 + (a*d + b*c)^2",
+   "vars": {
+    "a": [
+     -5,
+     5
+    ],
+    "b": [
+     -5,
+     5
+    ],
+    "c": [
+     -5,
+     5
+    ],
+    "d": [
+     -5,
+     5
+    ]
+   }
+  },
+  "clean": {
+   "claim": "(a^2 + b^2)*(c^2 + d^2) = (a*c - b*d)^2 + (a*d + b*c)^2",
+   "vars": {
+    "a": [
+     -5,
+     5
+    ],
+    "b": [
+     -5,
+     5
+    ],
+    "c": [
+     -5,
+     5
+    ],
+    "d": [
+     -5,
+     5
+    ]
+   }
+  },
+  "why": "The Brahmagupta-Fibonacci identity needs opposite signs; with two plus signs the sides differ by 4abcd (4 vs 8 at a=b=c=d=1)."
+ },
+ {
+  "id": "math.counterexample.5",
+  "kind": "math.counterexample",
+  "field": "real analysis",
+  "bad": {
+   "claim": "exp(x) >= 1 + x + x^2/2",
+   "vars": {
+    "x": [
+     -3,
+     3
+    ]
+   },
+   "domain": "real"
+  },
+  "clean": {
+   "claim": "exp(x) >= 1 + x + x^2/2",
+   "vars": {
+    "x": [
+     0,
+     3
+    ]
+   },
+   "domain": "real"
+  },
+  "why": "The Taylor remainder has the sign of x^3, so the bound is true for x >= 0 and false for every x < 0 (at x = -1: 0.368 < 0.5)."
+ },
+ {
+  "id": "chem.exact_mass.1",
+  "kind": "chem.exact_mass",
+  "field": "natural products (artemisinin)",
+  "bad": {
+   "formula": "C15H22O5Na",
+   "adduct": "[M+Na]+",
+   "calcd": "305.1395",
+   "found": "305.1391"
+  },
+  "clean": {
+   "formula": "C15H22O5Na",
+   "adduct": "[M+Na]+",
+   "calcd": "305.1359",
+   "found": "305.1355"
+  },
+  "why": "C15H22O5Na+ is 305.1359; the bad value transposes the last two digits (12 ppm) and the 'found' value follows it."
+ },
+ {
+  "id": "chem.exact_mass.2",
+  "kind": "chem.exact_mass",
+  "field": "medicinal chemistry (tamoxifen)",
+  "bad": {
+   "formula": "C26H30NO",
+   "adduct": "[M+H]+",
+   "calcd": "371.2249",
+   "found": "371.2252"
+  },
+  "clean": {
+   "formula": "C26H30NO",
+   "adduct": "[M+H]+",
+   "calcd": "372.2322",
+   "found": "372.2326"
+  },
+  "why": "The protonated ion C26H30NO+ is 372.2322; 371.2249 is the mass of the neutral molecule."
+ },
+ {
+  "id": "chem.exact_mass.3",
+  "kind": "chem.exact_mass",
+  "field": "antibiotics (chloramphenicol)",
+  "bad": {
+   "formula": "C11H11Cl2N2O5",
+   "adduct": "[M-H]-",
+   "calcd": "322.1190",
+   "found": "322.1184"
+  },
+  "clean": {
+   "formula": "C11H11Cl2N2O5",
+   "adduct": "[M-H]-",
+   "calcd": "321.0051",
+   "found": "321.0047"
+  },
+  "why": "The monoisotopic (35Cl) anion is 321.0051; the bad value is built from average atomic weights, which no HRMS peak can match."
+ },
+ {
+  "id": "chem.exact_mass.4",
+  "kind": "chem.exact_mass",
+  "field": "beta-lactams (penicillin G)",
+  "bad": {
+   "formula": "C16H18N2O4SK",
+   "adduct": "[M+K]+",
+   "calcd": "357.0879",
+   "found": "357.0884"
+  },
+  "clean": {
+   "formula": "C16H18N2O4SK",
+   "adduct": "[M+K]+",
+   "calcd": "373.0619",
+   "found": "373.0624"
+  },
+  "why": "The potassium adduct C16H18KN2O4S+ is 373.0619; 357.0879 is the sodium adduct."
+ },
+ {
+  "id": "chem.exact_mass.5",
+  "kind": "chem.exact_mass",
+  "field": "cross-coupling (aryl bromide)",
+  "bad": {
+   "formula": "C14H13BrNO",
+   "adduct": "[M+H]+",
+   "calcd": "290.0197",
+   "found": "290.0195"
+  },
+  "clean": {
+   "formula": "C14H13BrNO",
+   "adduct": "[M+H]+",
+   "calcd": "290.0175",
+   "found": "290.0173"
+  },
+  "why": "C14H13(79Br)NO+ is 290.0175; the bad value is off by 2.2 mDa (7.6 ppm), more than electron-mass or rounding conventions explain."
+ },
+ {
+  "id": "chem.elemental_analysis.1",
+  "kind": "chem.elemental_analysis",
+  "field": "pharmaceuticals (aspirin)",
+  "bad": {
+   "formula": "C9H8O4",
+   "calcd": {
+    "C": "61.85",
+    "H": "5.19"
+   },
+   "found": {
+    "C": "61.79",
+    "H": "5.22"
+   }
+  },
+  "clean": {
+   "formula": "C9H8O4",
+   "calcd": {
+    "C": "60.00",
+    "H": "4.48"
+   },
+   "found": {
+    "C": "59.94",
+    "H": "4.51"
+   }
+  },
+  "why": "Aspirin C9H8O4 is C 60.00 H 4.48; the bad values belong to its methyl ester C10H10O4."
+ },
+ {
+  "id": "chem.elemental_analysis.2",
+  "kind": "chem.elemental_analysis",
+  "field": "coordination chemistry (Cu(phen)Cl2)",
+  "bad": {
+   "formula": "C12H8Cl2CuN2",
+   "calcd": {
+    "C": "45.81",
+    "H": "2.56",
+    "N": "9.80"
+   },
+   "found": {
+    "C": "45.72",
+    "H": "2.61",
+    "N": "9.74"
+   }
+  },
+  "clean": {
+   "formula": "C12H8Cl2CuN2",
+   "calcd": {
+    "C": "45.81",
+    "H": "2.56",
+    "N": "8.90"
+   },
+   "found": {
+    "C": "45.72",
+    "H": "2.61",
+    "N": "8.84"
+   }
+  },
+  "why": "Nitrogen in C12H8Cl2CuN2 is 8.90%, not 9.80%; only one of the three values is wrong."
+ },
+ {
+  "id": "chem.elemental_analysis.3",
+  "kind": "chem.elemental_analysis",
+  "field": "crystallography (caffeine monohydrate)",
+  "bad": {
+   "formula": "C8H12N4O3",
+   "calcd": {
+    "C": "49.48",
+    "H": "5.19",
+    "N": "28.85"
+   },
+   "found": {
+    "C": "49.41",
+    "H": "5.23",
+    "N": "28.78"
+   }
+  },
+  "clean": {
+   "formula": "C8H12N4O3",
+   "calcd": {
+    "C": "45.28",
+    "H": "5.70",
+    "N": "26.40"
+   },
+   "found": {
+    "C": "45.21",
+    "H": "5.74",
+    "N": "26.33"
+   }
+  },
+  "why": "The formula is the monohydrate (C 45.28 H 5.70 N 26.40) but the bad percentages are those of anhydrous caffeine."
+ },
+ {
+  "id": "chem.elemental_analysis.4",
+  "kind": "chem.elemental_analysis",
+  "field": "organometallics (acetylferrocene)",
+  "bad": {
+   "formula": "C12H12FeO",
+   "calcd": {
+    "C": "63.70",
+    "H": "5.30"
+   },
+   "found": {
+    "C": "63.66",
+    "H": "5.35"
+   }
+  },
+  "clean": {
+   "formula": "C12H12FeO",
+   "calcd": {
+    "C": "63.20",
+    "H": "5.30"
+   },
+   "found": {
+    "C": "63.16",
+    "H": "5.35"
+   }
+  },
+  "why": "Carbon in C12H12FeO is 63.20%; 63.70% is half a point too high."
+ },
+ {
+  "id": "chem.elemental_analysis.5",
+  "kind": "chem.elemental_analysis",
+  "field": "sulfonamides (sulfamethoxazole)",
+  "bad": {
+   "formula": "C10H11N3O3S",
+   "calcd": {
+    "C": "47.24",
+    "H": "4.38",
+    "N": "16.59"
+   },
+   "found": {
+    "C": "47.20",
+    "H": "4.41",
+    "N": "16.52"
+   }
+  },
+  "clean": {
+   "formula": "C10H11N3O3S",
+   "calcd": {
+    "C": "47.42",
+    "H": "4.38",
+    "N": "16.59"
+   },
+   "found": {
+    "C": "47.38",
+    "H": "4.41",
+    "N": "16.52"
+   }
+  },
+  "why": "Carbon in C10H11N3O3S is 47.42%; 47.24% is a digit transposition, ten times larger than any difference between atomic-weight tables."
+ },
+ {
+  "id": "phys.solar_cell.1",
+  "kind": "phys.solar_cell",
+  "field": "silicon heterojunction",
+  "bad": {
+   "voc_v": "0.7514",
+   "jsc_ma_cm2": "41.45",
+   "ff": "0.8607",
+   "pce_pct": "28.61",
+   "bandgap_ev": "1.12"
+  },
+  "clean": {
+   "voc_v": "0.7514",
+   "jsc_ma_cm2": "41.45",
+   "ff": "0.8607",
+   "pce_pct": "26.81",
+   "bandgap_ev": "1.12"
+  },
+  "why": "0.7514 x 41.45 x 0.8607 = 26.81%, not 28.61%."
+ },
+ {
+  "id": "phys.solar_cell.2",
+  "kind": "phys.solar_cell",
+  "field": "organic photovoltaics",
+  "bad": {
+   "voc_v": "0.83",
+   "jsc_ma_cm2": "25.3",
+   "ff": "0.748",
+   "pce_pct": "16.4",
+   "bandgap_ev": "1.33"
+  },
+  "clean": {
+   "voc_v": "0.83",
+   "jsc_ma_cm2": "25.3",
+   "ff": "0.748",
+   "pce_pct": "15.7",
+   "bandgap_ev": "1.33"
+  },
+  "why": "0.83 x 25.3 x 0.748 = 15.71%; even the most favourable rounding gives 15.85%, not 16.4%."
+ },
+ {
+  "id": "phys.solar_cell.3",
+  "kind": "phys.solar_cell",
+  "field": "dye-sensitised cells",
+  "bad": {
+   "voc_v": "0.76",
+   "jsc_ma_cm2": "17.3",
+   "ff": "0.72",
+   "pce_pct": "11.9",
+   "bandgap_ev": "1.65"
+  },
+  "clean": {
+   "voc_v": "0.76",
+   "jsc_ma_cm2": "17.3",
+   "ff": "0.72",
+   "pce_pct": "9.5",
+   "bandgap_ev": "1.65"
+  },
+  "why": "0.76 x 17.3 x 0.72 = 9.47%, so 11.9% is a quarter too high."
+ },
+ {
+  "id": "phys.solar_cell.4",
+  "kind": "phys.solar_cell",
+  "field": "tin-lead perovskite",
+  "bad": {
+   "voc_v": "1.31",
+   "jsc_ma_cm2": "20.9",
+   "ff": "0.794",
+   "pce_pct": "21.7",
+   "bandgap_ev": "1.25"
+  },
+  "clean": {
+   "voc_v": "0.87",
+   "jsc_ma_cm2": "31.4",
+   "ff": "0.794",
+   "pce_pct": "21.7",
+   "bandgap_ev": "1.25"
+  },
+  "why": "Both products give 21.7%, but in the bad case Voc = 1.31 V exceeds the 1.25 eV gap of a single absorber."
+ },
+ {
+  "id": "phys.solar_cell.5",
+  "kind": "phys.solar_cell",
+  "field": "cadmium telluride",
+  "bad": {
+   "voc_v": "0.887",
+   "jsc_ma_cm2": "31.7",
+   "ff": "0.785",
+   "pce_pct": "22.6",
+   "bandgap_ev": "1.42"
+  },
+  "clean": {
+   "voc_v": "0.887",
+   "jsc_ma_cm2": "31.7",
+   "ff": "0.785",
+   "pce_pct": "22.1",
+   "bandgap_ev": "1.42"
+  },
+  "why": "0.887 x 31.7 x 0.785 = 22.07% (22.13% at the edge of rounding), so 22.6% does not follow."
+ },
+ {
+  "id": "phys.thermoelectric.1",
+  "kind": "phys.thermoelectric",
+  "field": "n-type bismuth telluride",
+  "bad": {
+   "seebeck_uv_k": "-187",
+   "conductivity_s_cm": "1120",
+   "thermal_w_mk": "1.42",
+   "temperature_k": "298",
+   "zt": "1.64"
+  },
+  "clean": {
+   "seebeck_uv_k": "-187",
+   "conductivity_s_cm": "1120",
+   "thermal_w_mk": "1.42",
+   "temperature_k": "298",
+   "zt": "0.82"
+  },
+  "why": "(187e-6)^2 x 1.12e5 x 298 / 1.42 = 0.82; the bad zT is exactly double."
+ },
+ {
+  "id": "phys.thermoelectric.2",
+  "kind": "phys.thermoelectric",
+  "field": "polycrystalline tin selenide",
+  "bad": {
+   "seebeck_uv_k": "285",
+   "conductivity_s_cm": "310",
+   "thermal_w_mk": "0.93",
+   "temperature_k": "773",
+   "zt": "2.6"
+  },
+  "clean": {
+   "seebeck_uv_k": "285",
+   "conductivity_s_cm": "310",
+   "thermal_w_mk": "0.93",
+   "temperature_k": "773",
+   "zt": "2.1"
+  },
+  "why": "S^2 sigma T / kappa = 2.09, which prints as 2.1, not 2.6."
+ },
+ {
+  "id": "phys.thermoelectric.3",
+  "kind": "phys.thermoelectric",
+  "field": "half-Heusler alloy",
+  "bad": {
+   "seebeck_uv_k": "-140",
+   "conductivity_s_cm": "1650",
+   "thermal_w_mk": "3.4",
+   "temperature_k": "823",
+   "zt": "0.95"
+  },
+  "clean": {
+   "seebeck_uv_k": "-140",
+   "conductivity_s_cm": "1650",
+   "thermal_w_mk": "3.4",
+   "temperature_k": "823",
+   "zt": "0.78"
+  },
+  "why": "S^2 sigma T / kappa = 0.78; rounding of the inputs reaches at most about 0.80, not 0.95."
+ },
+ {
+  "id": "phys.thermoelectric.4",
+  "kind": "phys.thermoelectric",
+  "field": "conducting polymer film",
+  "bad": {
+   "seebeck_uv_k": "72",
+   "conductivity_s_cm": "870",
+   "thermal_w_mk": "0.42",
+   "temperature_k": "300",
+   "zt": "0.42"
+  },
+  "clean": {
+   "seebeck_uv_k": "72",
+   "conductivity_s_cm": "870",
+   "thermal_w_mk": "0.42",
+   "temperature_k": "300",
+   "zt": "0.32"
+  },
+  "why": "S^2 sigma T / kappa = 0.32, not 0.42."
+ },
+ {
+  "id": "phys.thermoelectric.5",
+  "kind": "phys.thermoelectric",
+  "field": "magnesium antimonide",
+  "bad": {
+   "seebeck_uv_k": "-228",
+   "conductivity_s_cm": "620",
+   "thermal_w_mk": "1.32",
+   "temperature_k": "700",
+   "zt": "1.88"
+  },
+  "clean": {
+   "seebeck_uv_k": "-228",
+   "conductivity_s_cm": "620",
+   "thermal_w_mk": "1.32",
+   "temperature_k": "700",
+   "zt": "1.71"
+  },
+  "why": "S^2 sigma T / kappa = 1.71; 1.88 is 10% above it, several times what rounding of the inputs allows."
+ },
+ {
+  "id": "phys.limit.1",
+  "kind": "phys.limit",
+  "field": "geothermal power",
+  "bad": {
+   "kind": "carnot",
+   "value": "30.6",
+   "t_hot_k": 423,
+   "t_cold_k": 303
+  },
+  "clean": {
+   "kind": "carnot",
+   "value": "19.5",
+   "t_hot_k": 423,
+   "t_cold_k": 303
+  },
+  "why": "The Carnot limit is 1 - 303/423 = 28.4%, below the claimed 30.6%."
+ },
+ {
+  "id": "phys.limit.2",
+  "kind": "phys.limit",
+  "field": "building heat pumps",
+  "bad": {
+   "kind": "heat_pump",
+   "value": "9.7",
+   "t_hot_k": 308,
+   "t_cold_k": 273
+  },
+  "clean": {
+   "kind": "heat_pump",
+   "value": "6.4",
+   "t_hot_k": 308,
+   "t_cold_k": 273
+  },
+  "why": "The ideal heating COP is 308/35 = 8.8 (7.8 for cooling), so 9.7 is impossible and 6.4 is below both limits."
+ },
+ {
+  "id": "phys.limit.3",
+  "kind": "phys.limit",
+  "field": "wind energy",
+  "bad": {
+   "kind": "betz",
+   "value": "61.8"
+  },
+  "clean": {
+   "kind": "betz",
+   "value": "51.8"
+  },
+  "why": "The Betz limit on the power coefficient is 16/27 = 59.3%."
+ },
+ {
+  "id": "phys.limit.4",
+  "kind": "phys.limit",
+  "field": "sodium-ion batteries",
+  "bad": {
+   "kind": "battery_capacity",
+   "value": "128.4",
+   "formula": "Na3V2(PO4)3",
+   "electrons": 2
+  },
+  "clean": {
+   "kind": "battery_capacity",
+   "value": "112.6",
+   "formula": "Na3V2(PO4)3",
+   "electrons": 2
+  },
+  "why": "Two electrons per Na3V2(PO4)3 (456.2 g/mol) give at most 117.6 mAh/g."
+ },
+ {
+  "id": "phys.limit.5",
+  "kind": "phys.limit",
+  "field": "GaAs photovoltaics",
+  "bad": {
+   "kind": "single_junction_pv",
+   "value": "35.8"
+  },
+  "clean": {
+   "kind": "single_junction_pv",
+   "value": "29.1"
+  },
+  "why": "The Shockley-Queisser limit under one sun is about 33.7% at the best band gap; 29.1% is the known GaAs record level."
+ },
+ {
+  "id": "phys.dimensions.1",
+  "kind": "phys.dimensions",
+  "field": "fluid mechanics",
+  "bad": {
+   "equation": "H = p/rho + v^2/(2*g) + z",
+   "units": {
+    "H": "m",
+    "p": "Pa",
+    "rho": "kg/m^3",
+    "g": "m/s^2",
+    "v": "m/s",
+    "z": "m"
+   }
+  },
+  "clean": {
+   "equation": "H = p/(rho*g) + v^2/(2*g) + z",
+   "units": {
+    "H": "m",
+    "p": "Pa",
+    "rho": "kg/m^3",
+    "g": "m/s^2",
+    "v": "m/s",
+    "z": "m"
+   }
+  },
+  "why": "Pressure head must be p/(rho g); p/rho has units m^2/s^2 and cannot be added to a length."
+ },
+ {
+  "id": "phys.dimensions.2",
+  "kind": "phys.dimensions",
+  "field": "heat transfer",
+  "bad": {
+   "equation": "q = k*(T1 - T2)*L",
+   "units": {
+    "q": "W/m^2",
+    "k": "W/(m*K)",
+    "T1": "K",
+    "T2": "K",
+    "L": "m"
+   }
+  },
+  "clean": {
+   "equation": "q = k*(T1 - T2)/L",
+   "units": {
+    "q": "W/m^2",
+    "k": "W/(m*K)",
+    "T1": "K",
+    "T2": "K",
+    "L": "m"
+   }
+  },
+  "why": "Fourier's law divides by the thickness; multiplying by L gives W, not W/m^2."
+ },
+ {
+  "id": "phys.dimensions.3",
+  "kind": "phys.dimensions",
+  "field": "electrodynamics",
+  "bad": {
+   "equation": "F = q*E + q*B",
+   "units": {
+    "F": "N",
+    "q": "C",
+    "E": "V/m",
+    "v": "m/s",
+    "B": "T"
+   }
+  },
+  "clean": {
+   "equation": "F = q*E + q*v*B",
+   "units": {
+    "F": "N",
+    "q": "C",
+    "E": "V/m",
+    "v": "m/s",
+    "B": "T"
+   }
+  },
+  "why": "q*B is N*s/m, not a force; the Lorentz force term needs the velocity."
+ },
+ {
+  "id": "phys.dimensions.4",
+  "kind": "phys.dimensions",
+  "field": "plasma physics",
+  "bad": {
+   "equation": "L = sqrt(eps*kB*T/(n*e))",
+   "units": {
+    "L": "m",
+    "eps": "F/m",
+    "kB": "J/K",
+    "T": "K",
+    "n": "1/m^3",
+    "e": "C"
+   }
+  },
+  "clean": {
+   "equation": "L = sqrt(eps*kB*T/(n*e^2))",
+   "units": {
+    "L": "m",
+    "eps": "F/m",
+    "kB": "J/K",
+    "T": "K",
+    "n": "1/m^3",
+    "e": "C"
+   }
+  },
+  "why": "The Debye length needs e squared; with a single e the root has units m*C^(1/2)."
+ },
+ {
+  "id": "phys.dimensions.5",
+  "kind": "phys.dimensions",
+  "field": "astrophysics",
+  "bad": {
+   "equation": "v = sqrt(2*G*M/r^2)",
+   "units": {
+    "v": "m/s",
+    "G": "N*m^2/kg^2",
+    "M": "kg",
+    "r": "m"
+   }
+  },
+  "clean": {
+   "equation": "v = sqrt(2*G*M/r)",
+   "units": {
+    "v": "m/s",
+    "G": "N*m^2/kg^2",
+    "M": "kg",
+    "r": "m"
+   }
+  },
+  "why": "Escape velocity is sqrt(2GM/r); with r squared the root is the square root of an acceleration."
+ },
+ {
+  "id": "arts.anachronism.1",
+  "kind": "arts.anachronism",
+  "field": "Dutch still life",
+  "bad": {
+   "label": "Still life with lemon and roemer",
+   "claimed_year": 1665,
+   "found": [
+    "prussian blue",
+    "lead white"
+   ]
+  },
+  "clean": {
+   "label": "Still life with lemon and roemer",
+   "claimed_year": 1665,
+   "found": [
+    "smalt",
+    "lead white"
+   ]
+  },
+  "why": "Prussian blue was first made in Berlin around 1706 (earliest known painting use: van der Werff's Entombment, 1709); smalt was common in the 17th century."
+ },
+ {
+  "id": "arts.anachronism.2",
+  "kind": "arts.anachronism",
+  "field": "document forensics",
+  "bad": {
+   "label": "Trust deed, two typed pages",
+   "claimed_year": 1999,
+   "found": [
+    "calibri"
+   ]
+  },
+  "clean": {
+   "label": "Trust deed, two typed pages",
+   "claimed_year": 2012,
+   "found": [
+    "calibri"
+   ]
+  },
+  "why": "Calibri was designed by Lucas de Groot after 2002 and reached the public with Windows Vista and Office 2007, the point that sank the 'Fontgate' documents."
+ },
+ {
+  "id": "arts.anachronism.3",
+  "kind": "arts.anachronism",
+  "field": "textile conservation",
+  "bad": {
+   "label": "Rebel flag, plain weave",
+   "claimed_year": 1916,
+   "found": [
+    "polyester",
+    "wool"
+   ]
+  },
+  "clean": {
+   "label": "Rebel flag, plain weave",
+   "claimed_year": 1916,
+   "found": [
+    "cotton",
+    "wool"
+   ]
+  },
+  "why": "Polyester fibre (Terylene) was patented by Whinfield and Dickson in 1941, 25 years after the claimed date."
+ },
+ {
+  "id": "arts.anachronism.4",
+  "kind": "arts.anachronism",
+  "field": "historical letters",
+  "bad": {
+   "label": "Autograph letter, single sheet",
+   "claimed_year": 1923,
+   "found": [
+    "optical brightener"
+   ]
+  },
+  "clean": {
+   "label": "Autograph letter, single sheet",
+   "claimed_year": 1964,
+   "found": [
+    "optical brightener"
+   ]
+  },
+  "why": "Fluorescent whitening agents entered papermaking around 1950, the evidence that exposed the Hitler diaries; none existed in 1923."
+ },
+ {
+  "id": "arts.anachronism.5",
+  "kind": "arts.anachronism",
+  "field": "Delft genre painting",
+  "bad": {
+   "label": "Woman reading at a window",
+   "claimed_year": 1664,
+   "found": [
+    "cobalt blue",
+    "lead-tin yellow",
+    "lead white"
+   ]
+  },
+  "clean": {
+   "label": "Woman reading at a window",
+   "claimed_year": 1664,
+   "found": [
+    "natural ultramarine",
+    "lead-tin yellow",
+    "lead white"
+   ]
+  },
+  "why": "Cobalt blue (cobalt aluminate) dates from Thenard, 1802, and betrayed Van Meegeren's fake Vermeer; natural ultramarine is what Vermeer used."
+ },
+ {
+  "id": "arts.provenance.1",
+  "kind": "arts.provenance",
+  "field": "Dutch Golden Age",
+  "bad": {
+   "created": 1678,
+   "artist": {
+    "name": "Johannes Vermeer",
+    "born": 1632,
+    "died": 1675
+   },
+   "owners": [
+    {
+     "name": "Jacob Dissius",
+     "born": 1653,
+     "died": 1695,
+     "from": 1683,
+     "to": 1695
+    }
+   ]
+  },
+  "clean": {
+   "created": 1660,
+   "artist": {
+    "name": "Johannes Vermeer",
+    "born": 1632,
+    "died": 1675
+   },
+   "owners": [
+    {
+     "name": "Jacob Dissius",
+     "born": 1653,
+     "died": 1695,
+     "from": 1683,
+     "to": 1695
+    }
+   ]
+  },
+  "why": "Vermeer was buried in December 1675, so a painting of 1678 cannot be his; Dissius (1653-1695) did inherit Vermeers in 1683."
+ },
+ {
+  "id": "arts.provenance.2",
+  "kind": "arts.provenance",
+  "field": "Venetian Renaissance",
+  "bad": {
+   "created": 1562,
+   "artist": {
+    "name": "Titian",
+    "born": 1488,
+    "died": 1576
+   },
+   "owners": [
+    {
+     "name": "Philip II of Spain",
+     "born": 1527,
+     "died": 1598,
+     "from": 1562,
+     "to": 1598
+    },
+    {
+     "name": "Isabella Stewart Gardner",
+     "born": 1840,
+     "died": 1924,
+     "from": 1836,
+     "to": 1924
+    }
+   ]
+  },
+  "clean": {
+   "created": 1562,
+   "artist": {
+    "name": "Titian",
+    "born": 1488,
+    "died": 1576
+   },
+   "owners": [
+    {
+     "name": "Philip II of Spain",
+     "born": 1527,
+     "died": 1598,
+     "from": 1562,
+     "to": 1598
+    },
+    {
+     "name": "Isabella Stewart Gardner",
+     "born": 1840,
+     "died": 1924,
+     "from": 1896,
+     "to": 1924
+    }
+   ]
+  },
+  "why": "Isabella Stewart Gardner was born in 1840 and bought Titian's Europa in 1896; 1836 is before her birth."
+ },
+ {
+  "id": "arts.provenance.3",
+  "kind": "arts.provenance",
+  "field": "Impressionism",
+  "bad": {
+   "created": 1876,
+   "artist": {
+    "name": "Pierre-Auguste Renoir",
+    "born": 1841,
+    "died": 1919
+   },
+   "owners": [
+    {
+     "name": "Gustave Caillebotte",
+     "born": 1848,
+     "died": 1894,
+     "from": 1879,
+     "to": 1896
+    }
+   ]
+  },
+  "clean": {
+   "created": 1876,
+   "artist": {
+    "name": "Pierre-Auguste Renoir",
+    "born": 1841,
+    "died": 1919
+   },
+   "owners": [
+    {
+     "name": "Gustave Caillebotte",
+     "born": 1848,
+     "died": 1894,
+     "from": 1879,
+     "to": 1894
+    }
+   ]
+  },
+  "why": "Caillebotte died in February 1894; 1896 is when his bequest, with the Bal du moulin de la Galette, entered the Luxembourg museum."
+ },
+ {
+  "id": "arts.provenance.4",
+  "kind": "arts.provenance",
+  "field": "French Realism",
+  "bad": {
+   "created": 1866,
+   "artist": {
+    "name": "Gustave Courbet",
+    "born": 1819,
+    "died": 1877
+   },
+   "owners": [
+    {
+     "name": "Khalil Bey",
+     "born": 1831,
+     "died": 1879,
+     "from": 1866,
+     "to": 1868
+    },
+    {
+     "name": "Ferenc Hatvany",
+     "born": 1881,
+     "died": 1958,
+     "from": 1913,
+     "to": 1954
+    },
+    {
+     "name": "Jacques Lacan",
+     "born": 1901,
+     "died": 1981,
+     "from": 1948,
+     "to": 1981
+    }
+   ]
+  },
+  "clean": {
+   "created": 1866,
+   "artist": {
+    "name": "Gustave Courbet",
+    "born": 1819,
+    "died": 1877
+   },
+   "owners": [
+    {
+     "name": "Khalil Bey",
+     "born": 1831,
+     "died": 1879,
+     "from": 1866,
+     "to": 1868
+    },
+    {
+     "name": "Ferenc Hatvany",
+     "born": 1881,
+     "died": 1958,
+     "from": 1913,
+     "to": 1954
+    },
+    {
+     "name": "Jacques Lacan",
+     "born": 1901,
+     "died": 1981,
+     "from": 1955,
+     "to": 1981
+    }
+   ]
+  },
+  "why": "Lacan bought L'Origine du monde in 1955; a start of 1948 overlaps Hatvany's ownership by six years."
+ },
+ {
+  "id": "arts.provenance.5",
+  "kind": "arts.provenance",
+  "field": "School of Paris",
+  "bad": {
+   "created": 1922,
+   "artist": {
+    "name": "Amedeo Modigliani",
+    "born": 1884,
+    "died": 1920
+   },
+   "owners": [
+    {
+     "name": "Leopold Zborowski",
+     "born": 1889,
+     "died": 1932,
+     "from": 1923,
+     "to": 1928
+    },
+    {
+     "name": "Paul Guillaume",
+     "born": 1891,
+     "died": 1934,
+     "from": 1929,
+     "to": 1934
+    }
+   ]
+  },
+  "clean": {
+   "created": 1918,
+   "artist": {
+    "name": "Amedeo Modigliani",
+    "born": 1884,
+    "died": 1920
+   },
+   "owners": [
+    {
+     "name": "Leopold Zborowski",
+     "born": 1889,
+     "died": 1932,
+     "from": 1923,
+     "to": 1928
+    },
+    {
+     "name": "Paul Guillaume",
+     "born": 1891,
+     "died": 1934,
+     "from": 1929,
+     "to": 1934
+    }
+   ]
+  },
+  "why": "Modigliani died on 24 January 1920, two years before the bad creation date; the owners are real dealers with their true life dates, the chain itself is illustrative."
+ },
+ {
+  "id": "ml.metrics.1",
+  "kind": "ml.metrics",
+  "field": "card-fraud detection",
+  "bad": {
+   "positives": 492,
+   "negatives": 56370,
+   "accuracy": "99.76%",
+   "precision": "0.953",
+   "recall": "0.817"
+  },
+  "clean": {
+   "positives": 492,
+   "negatives": 56370,
+   "accuracy": "99.76%",
+   "precision": "0.893",
+   "recall": "0.817"
+  },
+  "why": "Recall 0.817 of 492 fixes 402 true positives; precision 0.953 then allows about 20 false positives and accuracy 99.81%, not 99.76%."
+ },
+ {
+  "id": "ml.metrics.2",
+  "kind": "ml.metrics",
+  "field": "chest radiography",
+  "bad": {
+   "positives": 84,
+   "negatives": 216,
+   "accuracy": "93.7%",
+   "precision": "0.849",
+   "recall": "0.869"
+  },
+  "clean": {
+   "positives": 84,
+   "negatives": 216,
+   "accuracy": "92.0%",
+   "precision": "0.849",
+   "recall": "0.869"
+  },
+  "why": "73 true positives and 13 false positives are the only fit to precision and recall, which gives accuracy 276/300 = 92.0%."
+ },
+ {
+  "id": "ml.metrics.3",
+  "kind": "ml.metrics",
+  "field": "rare-disease screening",
+  "bad": {
+   "positives": 30,
+   "negatives": 170,
+   "accuracy": "95.5%",
+   "precision": "0.839",
+   "recall": "0.880"
+  },
+  "clean": {
+   "positives": 30,
+   "negatives": 170,
+   "accuracy": "95.5%",
+   "precision": "0.839",
+   "recall": "0.867"
+  },
+  "why": "With 30 positives recall moves in steps of 1/30, so 0.880 cannot occur (26/30 = 0.867, 27/30 = 0.900)."
+ },
+ {
+  "id": "ml.metrics.4",
+  "kind": "ml.metrics",
+  "field": "spam filtering",
+  "bad": {
+   "positives": 1813,
+   "negatives": 2788,
+   "accuracy": "94.2%",
+   "precision": "0.931",
+   "recall": "0.944"
+  },
+  "clean": {
+   "positives": 1813,
+   "negatives": 2788,
+   "accuracy": "95.0%",
+   "precision": "0.931",
+   "recall": "0.944"
+  },
+  "why": "Precision 0.931 and recall 0.944 on this split force accuracy to 95.0%, so 94.2% is unreachable."
+ },
+ {
+  "id": "ml.metrics.5",
+  "kind": "ml.metrics",
+  "field": "seismic phase picking",
+  "bad": {
+   "positives": 500,
+   "negatives": 500,
+   "accuracy": "97.0%",
+   "precision": "0.90",
+   "recall": "0.95"
+  },
+  "clean": {
+   "positives": 500,
+   "negatives": 500,
+   "accuracy": "92.2%",
+   "precision": "0.90",
+   "recall": "0.95"
+  },
+  "why": "On a balanced set of 1000, precision 0.90 and recall 0.95 mean roughly 78 errors, so accuracy is about 92%, not 97%."
+ },
+ {
+  "id": "ml.lead.1",
+  "kind": "ml.lead",
+  "field": "image classification",
+  "bad": {
+   "score": "79.3",
+   "baseline": "79.1",
+   "n": 50000,
+   "tried": 12
+  },
+  "clean": {
+   "score": "81.4",
+   "baseline": "79.1",
+   "n": 50000,
+   "tried": 12
+  },
+  "why": "On 50000 images the standard error of a difference is 0.26 points and the best of 12 equal variants gains about 0.3, so 0.2 is noise while 2.3 is nine standard errors."
+ },
+ {
+  "id": "ml.lead.2",
+  "kind": "ml.lead",
+  "field": "grade-school math word problems",
+  "bad": {
+   "score": "84.1",
+   "baseline": "82.9",
+   "n": 1319,
+   "tried": 16
+  },
+  "clean": {
+   "score": "91.3",
+   "baseline": "82.9",
+   "n": 1319,
+   "tried": 16
+  },
+  "why": "On 1319 items one standard error is about 1.0 point and the best of 16 equal variants gains about 1.8, more than the 1.2-point lead."
+ },
+ {
+  "id": "ml.lead.3",
+  "kind": "ml.lead",
+  "field": "code generation",
+  "bad": {
+   "score": "71.3",
+   "baseline": "67.1",
+   "n": 164,
+   "tried": 5
+  },
+  "clean": {
+   "score": "71.3",
+   "baseline": "67.1",
+   "n": 12000,
+   "tried": 5
+  },
+  "why": "With 164 problems the standard error is 3.6 points, so a 4.2-point lead among 5 tries is chance; with 12000 it is seven standard errors."
+ },
+ {
+  "id": "ml.lead.4",
+  "kind": "ml.lead",
+  "field": "small-image benchmark",
+  "bad": {
+   "score": "95.32",
+   "baseline": "94.96",
+   "n": 10000,
+   "tried": 60
+  },
+  "clean": {
+   "score": "96.41",
+   "baseline": "94.96",
+   "n": 10000,
+   "tried": 60
+  },
+  "why": "The 0.36-point lead is smaller than the roughly 0.5 points that the best of 60 equal variants gains on 10000 images."
+ },
+ {
+  "id": "ml.lead.5",
+  "kind": "ml.lead",
+  "field": "histopathology",
+  "bad": {
+   "score": "88.7",
+   "baseline": "86.3",
+   "n": 212,
+   "tried": 1
+  },
+  "clean": {
+   "score": "88.7",
+   "baseline": "66.0",
+   "n": 212,
+   "tried": 1
+  },
+  "why": "With 212 slides a 2.4-point lead is about five slides and less than one standard error of the difference."
+ },
+ {
+  "id": "stats.correlation_matrix.1",
+  "kind": "stats.correlation_matrix",
+  "field": "equity returns",
+  "bad": {
+   "names": [
+    "bank_a",
+    "bank_b",
+    "bank_c"
+   ],
+   "matrix": [
+    [
+     "1",
+     "0.85",
+     "0.80"
+    ],
+    [
+     "0.85",
+     "1",
+     "0.10"
+    ],
+    [
+     "0.80",
+     "0.10",
+     "1"
+    ]
+   ]
+  },
+  "clean": {
+   "names": [
+    "bank_a",
+    "bank_b",
+    "bank_c"
+   ],
+   "matrix": [
+    [
+     "1",
+     "0.85",
+     "0.80"
+    ],
+    [
+     "0.85",
+     "1",
+     "0.55"
+    ],
+    [
+     "0.80",
+     "0.55",
+     "1"
+    ]
+   ]
+  },
+  "why": "With correlations 0.85 and 0.80 to bank_a, the other two must correlate at 0.36 or more."
+ },
+ {
+  "id": "stats.correlation_matrix.2",
+  "kind": "stats.correlation_matrix",
+  "field": "personality psychology",
+  "bad": {
+   "names": [
+    "neuroticism",
+    "depression",
+    "anxiety",
+    "wellbeing"
+   ],
+   "matrix": [
+    [
+     "1",
+     "0.72",
+     "0.78",
+     "-0.61"
+    ],
+    [
+     "0.72",
+     "1",
+     "0.81",
+     "0.35"
+    ],
+    [
+     "0.78",
+     "0.81",
+     "1",
+     "-0.58"
+    ],
+    [
+     "-0.61",
+     "0.35",
+     "-0.58",
+     "1"
+    ]
+   ]
+  },
+  "clean": {
+   "names": [
+    "neuroticism",
+    "depression",
+    "anxiety",
+    "wellbeing"
+   ],
+   "matrix": [
+    [
+     "1",
+     "0.72",
+     "0.78",
+     "-0.61"
+    ],
+    [
+     "0.72",
+     "1",
+     "0.81",
+     "-0.66"
+    ],
+    [
+     "0.78",
+     "0.81",
+     "1",
+     "-0.58"
+    ],
+    [
+     "-0.61",
+     "-0.66",
+     "-0.58",
+     "1"
+    ]
+   ]
+  },
+  "why": "Depression cannot correlate +0.35 with wellbeing given the other five entries; the smallest eigenvalue is clearly negative."
+ },
+ {
+  "id": "stats.correlation_matrix.3",
+  "kind": "stats.correlation_matrix",
+  "field": "microbial ecology",
+  "bad": {
+   "names": [
+    "taxon_a",
+    "taxon_b",
+    "taxon_c",
+    "taxon_d"
+   ],
+   "matrix": [
+    [
+     "1",
+     "-0.45",
+     "-0.45",
+     "-0.45"
+    ],
+    [
+     "-0.45",
+     "1",
+     "-0.45",
+     "-0.45"
+    ],
+    [
+     "-0.45",
+     "-0.45",
+     "1",
+     "-0.45"
+    ],
+    [
+     "-0.45",
+     "-0.45",
+     "-0.45",
+     "1"
+    ]
+   ]
+  },
+  "clean": {
+   "names": [
+    "taxon_a",
+    "taxon_b",
+    "taxon_c",
+    "taxon_d"
+   ],
+   "matrix": [
+    [
+     "1",
+     "-0.30",
+     "-0.30",
+     "-0.30"
+    ],
+    [
+     "-0.30",
+     "1",
+     "-0.30",
+     "-0.30"
+    ],
+    [
+     "-0.30",
+     "-0.30",
+     "1",
+     "-0.30"
+    ],
+    [
+     "-0.30",
+     "-0.30",
+     "-0.30",
+     "1"
+    ]
+   ]
+  },
+  "why": "Four variables cannot all correlate below -1/3 with each other; at -0.45 the smallest eigenvalue is -0.35, at -0.30 it is +0.10."
+ },
+ {
+  "id": "stats.correlation_matrix.4",
+  "kind": "stats.correlation_matrix",
+  "field": "neuroimaging",
+  "bad": {
+   "names": [
+    "left_hippocampus",
+    "right_hippocampus",
+    "memory_score"
+   ],
+   "matrix": [
+    [
+     "1",
+     "0.72",
+     "0.74"
+    ],
+    [
+     "0.72",
+     "1",
+     "0.01"
+    ],
+    [
+     "0.74",
+     "0.01",
+     "1"
+    ]
+   ]
+  },
+  "clean": {
+   "names": [
+    "left_hippocampus",
+    "right_hippocampus",
+    "memory_score"
+   ],
+   "matrix": [
+    [
+     "1",
+     "0.72",
+     "0.74"
+    ],
+    [
+     "0.72",
+     "1",
+     "0.41"
+    ],
+    [
+     "0.74",
+     "0.41",
+     "1"
+    ]
+   ]
+  },
+  "why": "Given 0.72 and 0.74 the third correlation must be at least about 0.07 (0.05 at the edge of rounding), so 0.01 is just impossible."
+ },
+ {
+  "id": "stats.correlation_matrix.5",
+  "kind": "stats.correlation_matrix",
+  "field": "ageing cohort",
+  "bad": {
+   "names": [
+    "height",
+    "weight",
+    "grip",
+    "gait_speed",
+    "age"
+   ],
+   "matrix": [
+    [
+     "1",
+     "0.62",
+     "0.58",
+     "0.31",
+     "-0.24"
+    ],
+    [
+     "0.62",
+     "1",
+     "0.55",
+     "0.12",
+     "0.71"
+    ],
+    [
+     "0.58",
+     "0.55",
+     "1",
+     "0.44",
+     "-0.52"
+    ],
+    [
+     "0.31",
+     "0.12",
+     "0.44",
+     "1",
+     "-0.47"
+    ],
+    [
+     "-0.24",
+     "0.71",
+     "-0.52",
+     "-0.47",
+     "1"
+    ]
+   ]
+  },
+  "clean": {
+   "names": [
+    "height",
+    "weight",
+    "grip",
+    "gait_speed",
+    "age"
+   ],
+   "matrix": [
+    [
+     "1",
+     "0.62",
+     "0.58",
+     "0.31",
+     "-0.24"
+    ],
+    [
+     "0.62",
+     "1",
+     "0.55",
+     "0.12",
+     "-0.18"
+    ],
+    [
+     "0.58",
+     "0.55",
+     "1",
+     "0.44",
+     "-0.52"
+    ],
+    [
+     "0.31",
+     "0.12",
+     "0.44",
+     "1",
+     "-0.47"
+    ],
+    [
+     "-0.24",
+     "-0.18",
+     "-0.52",
+     "-0.47",
+     "1"
+    ]
+   ]
+  },
+  "why": "Weight cannot correlate +0.71 with age while height and grip correlate positively with weight and negatively with age as printed; an eigenvalue is negative."
+ },
+ {
+  "id": "stats.regression.1",
+  "kind": "stats.regression",
+  "field": "labour economics",
+  "bad": {
+   "coef": "-0.184",
+   "se": "0.052",
+   "t": "-5.34",
+   "stars": 3
+  },
+  "clean": {
+   "coef": "-0.184",
+   "se": "0.052",
+   "t": "-3.54",
+   "stars": 3
+  },
+  "why": "-0.184/0.052 = -3.54; the bad t transposes the digits."
+ },
+ {
+  "id": "stats.regression.2",
+  "kind": "stats.regression",
+  "field": "education policy",
+  "bad": {
+   "coef": "0.27",
+   "se": "0.19",
+   "t": "1.42",
+   "stars": 1
+  },
+  "clean": {
+   "coef": "0.27",
+   "se": "0.19",
+   "t": "1.42",
+   "stars": 0
+  },
+  "why": "t = 1.42 means p of about 0.16, which earns no star under either the 0.10 or the 0.05 convention."
+ },
+ {
+  "id": "stats.regression.3",
+  "kind": "stats.regression",
+  "field": "political science",
+  "bad": {
+   "coef": "-0.061",
+   "se": "0.015",
+   "t": "3.12",
+   "stars": 3
+  },
+  "clean": {
+   "coef": "-0.061",
+   "se": "0.015",
+   "t": "-4.07",
+   "stars": 3
+  },
+  "why": "-0.061/0.015 = -4.07; the bad t has both the wrong sign and the wrong size."
+ },
+ {
+  "id": "stats.regression.4",
+  "kind": "stats.regression",
+  "field": "development economics",
+  "bad": {
+   "coef": "0.012",
+   "se": "0.003",
+   "t": "5.92",
+   "stars": 3
+  },
+  "clean": {
+   "coef": "0.012",
+   "se": "0.003",
+   "t": "4.41",
+   "stars": 3
+  },
+  "why": "With this rounding t may lie between 3.3 and 5.0, so 4.41 is possible and 5.92 is not."
+ },
+ {
+  "id": "stats.regression.5",
+  "kind": "stats.regression",
+  "field": "health services research",
+  "bad": {
+   "coef": "2.41",
+   "se": "2.26",
+   "t": "1.07",
+   "stars": 3
+  },
+  "clean": {
+   "coef": "2.41",
+   "se": "2.26",
+   "t": "1.07",
+   "stars": 0
+  },
+  "why": "t = 1.07 is far from significant (p about 0.28) yet carries three stars."
+ },
+ {
+  "id": "stats.interval.1",
+  "kind": "stats.interval",
+  "field": "oncology trial (hazard ratio)",
+  "bad": {
+   "estimate": "0.72",
+   "lower": "0.58",
+   "upper": "0.89",
+   "p": "0.04",
+   "ratio": true
+  },
+  "clean": {
+   "estimate": "0.72",
+   "lower": "0.58",
+   "upper": "0.89",
+   "p": "0.003",
+   "ratio": true
+  },
+  "why": "The interval implies z = -3.0 and p = 0.003, not 0.04."
+ },
+ {
+  "id": "stats.interval.2",
+  "kind": "stats.interval",
+  "field": "blood-pressure trial (mean difference)",
+  "bad": {
+   "estimate": "-2.4",
+   "lower": "-4.1",
+   "upper": "-1.6",
+   "p": "0.006",
+   "ratio": false
+  },
+  "clean": {
+   "estimate": "-2.4",
+   "lower": "-4.1",
+   "upper": "-0.7",
+   "p": "0.006",
+   "ratio": false
+  },
+  "why": "A Wald interval for a difference is symmetric: -2.4 is 1.7 above -4.1, so the upper limit must be -0.7."
+ },
+ {
+  "id": "stats.interval.3",
+  "kind": "stats.interval",
+  "field": "case-control study (odds ratio)",
+  "bad": {
+   "estimate": "1.83",
+   "lower": "1.12",
+   "upper": "2.39",
+   "p": "0.016",
+   "ratio": true
+  },
+  "clean": {
+   "estimate": "1.83",
+   "lower": "1.12",
+   "upper": "2.99",
+   "p": "0.016",
+   "ratio": true
+  },
+  "why": "On the log scale the upper limit must be 1.83^2/1.12 = 2.99; 2.39 is not symmetric."
+ },
+ {
+  "id": "stats.interval.4",
+  "kind": "stats.interval",
+  "field": "reading intervention (score difference)",
+  "bad": {
+   "estimate": "0.9",
+   "lower": "0.1",
+   "upper": "1.7",
+   "p": "0.21",
+   "ratio": false
+  },
+  "clean": {
+   "estimate": "0.9",
+   "lower": "0.1",
+   "upper": "1.7",
+   "p": "0.03",
+   "ratio": false
+  },
+  "why": "The 95% interval excludes zero (z = 2.2, p = 0.03) so p = 0.21 contradicts it."
+ },
+ {
+  "id": "stats.interval.5",
+  "kind": "stats.interval",
+  "field": "cohort study (risk ratio)",
+  "bad": {
+   "estimate": "0.91",
+   "lower": "0.93",
+   "upper": "1.12",
+   "p": "0.67",
+   "ratio": true
+  },
+  "clean": {
+   "estimate": "1.02",
+   "lower": "0.93",
+   "upper": "1.12",
+   "p": "0.67",
+   "ratio": true
+  },
+  "why": "The bad estimate lies outside its own interval; the geometric centre of 0.93 to 1.12 is 1.02."
+ },
+ {
+  "id": "graph.review_ring.1",
+  "kind": "graph.review_ring",
+  "field": "workshop reviewing",
+  "bad": {
+   "reviews": [
+    {
+     "reviewer": "Okafor",
+     "authors": [
+      "Lindqvist",
+      "Tanaka"
+     ],
+     "paper": "W01",
+     "score": 6
+    },
+    {
+     "reviewer": "Moreau",
+     "authors": [
+      "Lindqvist",
+      "Tanaka"
+     ],
+     "paper": "W01",
+     "score": 5
+    },
+    {
+     "reviewer": "Silva",
+     "authors": [
+      "Moreau"
+     ],
+     "paper": "W02",
+     "score": 7
+    },
+    {
+     "reviewer": "Haddad",
+     "authors": [
+      "Moreau"
+     ],
+     "paper": "W02",
+     "score": 6
+    },
+    {
+     "reviewer": "Lindqvist",
+     "authors": [
+      "Haddad",
+      "Petrov"
+     ],
+     "paper": "W03",
+     "score": 4
+    },
+    {
+     "reviewer": "Nguyen",
+     "authors": [
+      "Haddad",
+      "Petrov"
+     ],
+     "paper": "W03",
+     "score": 6
+    },
+    {
+     "reviewer": "Petrov",
+     "authors": [
+      "Okafor",
+      "Silva"
+     ],
+     "paper": "W04",
+     "score": 5
+    },
+    {
+     "reviewer": "Silva",
+     "authors": [
+      "Okafor",
+      "Silva"
+     ],
+     "paper": "W04",
+     "score": 8
+    },
+    {
+     "reviewer": "Tanaka",
+     "authors": [
+      "Nguyen"
+     ],
+     "paper": "W05",
+     "score": 5
+    },
+    {
+     "reviewer": "Lindqvist",
+     "authors": [
+      "Nguyen"
+     ],
+     "paper": "W05",
+     "score": 6
+    }
+   ]
+  },
+  "clean": {
+   "reviews": [
+    {
+     "reviewer": "Okafor",
+     "authors": [
+      "Lindqvist",
+      "Tanaka"
+     ],
+     "paper": "W01",
+     "score": 6
+    },
+    {
+     "reviewer": "Moreau",
+     "authors": [
+      "Lindqvist",
+      "Tanaka"
+     ],
+     "paper": "W01",
+     "score": 5
+    },
+    {
+     "reviewer": "Silva",
+     "authors": [
+      "Moreau"
+     ],
+     "paper": "W02",
+     "score": 7
+    },
+    {
+     "reviewer": "Haddad",
+     "authors": [
+      "Moreau"
+     ],
+     "paper": "W02",
+     "score": 6
+    },
+    {
+     "reviewer": "Lindqvist",
+     "authors": [
+      "Haddad",
+      "Petrov"
+     ],
+     "paper": "W03",
+     "score": 4
+    },
+    {
+     "reviewer": "Nguyen",
+     "authors": [
+      "Haddad",
+      "Petrov"
+     ],
+     "paper": "W03",
+     "score": 6
+    },
+    {
+     "reviewer": "Petrov",
+     "authors": [
+      "Okafor",
+      "Silva"
+     ],
+     "paper": "W04",
+     "score": 5
+    },
+    {
+     "reviewer": "Haddad",
+     "authors": [
+      "Okafor",
+      "Silva"
+     ],
+     "paper": "W04",
+     "score": 8
+    },
+    {
+     "reviewer": "Tanaka",
+     "authors": [
+      "Nguyen"
+     ],
+     "paper": "W05",
+     "score": 5
+    },
+    {
+     "reviewer": "Lindqvist",
+     "authors": [
+      "Nguyen"
+     ],
+     "paper": "W05",
+     "score": 6
+    }
+   ]
+  },
+  "why": "Silva is a co-author of W04 and also reviewed it; in the clean twin Haddad, who is not an author, did."
+ },
+ {
+  "id": "graph.review_ring.2",
+  "kind": "graph.review_ring",
+  "field": "special issue",
+  "bad": {
+   "reviews": [
+    {
+     "reviewer": "Adeyemi",
+     "authors": [
+      "Brandt"
+     ],
+     "paper": "S02",
+     "score": 9
+    },
+    {
+     "reviewer": "Adeyemi",
+     "authors": [
+      "Castillo"
+     ],
+     "paper": "S03",
+     "score": 5
+    },
+    {
+     "reviewer": "Brandt",
+     "authors": [
+      "Adeyemi"
+     ],
+     "paper": "S01",
+     "score": 9
+    },
+    {
+     "reviewer": "Brandt",
+     "authors": [
+      "Fontaine"
+     ],
+     "paper": "S06",
+     "score": 6
+    },
+    {
+     "reviewer": "Castillo",
+     "authors": [
+      "Dube"
+     ],
+     "paper": "S04",
+     "score": 10
+    },
+    {
+     "reviewer": "Castillo",
+     "authors": [
+      "Eriksen"
+     ],
+     "paper": "S05",
+     "score": 4
+    },
+    {
+     "reviewer": "Dube",
+     "authors": [
+      "Castillo"
+     ],
+     "paper": "S03",
+     "score": 9
+    },
+    {
+     "reviewer": "Dube",
+     "authors": [
+      "Horvat"
+     ],
+     "paper": "S08",
+     "score": 5
+    },
+    {
+     "reviewer": "Eriksen",
+     "authors": [
+      "Fontaine"
+     ],
+     "paper": "S06",
+     "score": 9
+    },
+    {
+     "reviewer": "Eriksen",
+     "authors": [
+      "Goswami"
+     ],
+     "paper": "S07",
+     "score": 6
+    },
+    {
+     "reviewer": "Fontaine",
+     "authors": [
+      "Eriksen"
+     ],
+     "paper": "S05",
+     "score": 10
+    },
+    {
+     "reviewer": "Fontaine",
+     "authors": [
+      "Brandt"
+     ],
+     "paper": "S02",
+     "score": 5
+    },
+    {
+     "reviewer": "Goswami",
+     "authors": [
+      "Horvat"
+     ],
+     "paper": "S08",
+     "score": 9
+    },
+    {
+     "reviewer": "Goswami",
+     "authors": [
+      "Adeyemi"
+     ],
+     "paper": "S01",
+     "score": 4
+    },
+    {
+     "reviewer": "Horvat",
+     "authors": [
+      "Goswami"
+     ],
+     "paper": "S07",
+     "score": 9
+    },
+    {
+     "reviewer": "Horvat",
+     "authors": [
+      "Dube"
+     ],
+     "paper": "S04",
+     "score": 6
+    }
+   ]
+  },
+  "clean": {
+   "reviews": [
+    {
+     "reviewer": "Adeyemi",
+     "authors": [
+      "Brandt"
+     ],
+     "paper": "S02",
+     "score": 7
+    },
+    {
+     "reviewer": "Adeyemi",
+     "authors": [
+      "Dube"
+     ],
+     "paper": "S04",
+     "score": 5
+    },
+    {
+     "reviewer": "Brandt",
+     "authors": [
+      "Castillo"
+     ],
+     "paper": "S03",
+     "score": 6
+    },
+    {
+     "reviewer": "Brandt",
+     "authors": [
+      "Eriksen"
+     ],
+     "paper": "S05",
+     "score": 6
+    },
+    {
+     "reviewer": "Castillo",
+     "authors": [
+      "Dube"
+     ],
+     "paper": "S04",
+     "score": 8
+    },
+    {
+     "reviewer": "Castillo",
+     "authors": [
+      "Fontaine"
+     ],
+     "paper": "S06",
+     "score": 4
+    },
+    {
+     "reviewer": "Dube",
+     "authors": [
+      "Eriksen"
+     ],
+     "paper": "S05",
+     "score": 6
+    },
+    {
+     "reviewer": "Dube",
+     "authors": [
+      "Goswami"
+     ],
+     "paper": "S07",
+     "score": 5
+    },
+    {
+     "reviewer": "Eriksen",
+     "authors": [
+      "Fontaine"
+     ],
+     "paper": "S06",
+     "score": 7
+    },
+    {
+     "reviewer": "Eriksen",
+     "authors": [
+      "Horvat"
+     ],
+     "paper": "S08",
+     "score": 6
+    },
+    {
+     "reviewer": "Fontaine",
+     "authors": [
+      "Goswami"
+     ],
+     "paper": "S07",
+     "score": 5
+    },
+    {
+     "reviewer": "Fontaine",
+     "authors": [
+      "Adeyemi"
+     ],
+     "paper": "S01",
+     "score": 5
+    },
+    {
+     "reviewer": "Goswami",
+     "authors": [
+      "Horvat"
+     ],
+     "paper": "S08",
+     "score": 8
+    },
+    {
+     "reviewer": "Goswami",
+     "authors": [
+      "Brandt"
+     ],
+     "paper": "S02",
+     "score": 4
+    },
+    {
+     "reviewer": "Horvat",
+     "authors": [
+      "Adeyemi"
+     ],
+     "paper": "S01",
+     "score": 6
+    },
+    {
+     "reviewer": "Horvat",
+     "authors": [
+      "Castillo"
+     ],
+     "paper": "S03",
+     "score": 6
+    }
+   ]
+  },
+  "why": "Six mutual pairs among eight authors where about two arise by chance (p = 0.005), four of them trading 9s and 10s; in the clean twin nobody reviews a reviewer of theirs."
+ },
+ {
+  "id": "graph.review_ring.3",
+  "kind": "graph.review_ring",
+  "field": "robotics conference",
+  "bad": {
+   "reviews": [
+    {
+     "reviewer": "Almeida",
+     "authors": [
+      "Bergstrom",
+      "Saito"
+     ],
+     "paper": "C102",
+     "score": 9
+    },
+    {
+     "reviewer": "Bergstrom",
+     "authors": [
+      "Almeida",
+      "Reyes"
+     ],
+     "paper": "C101",
+     "score": 9
+    },
+    {
+     "reviewer": "Chowdhury",
+     "authors": [
+      "Demir",
+      "Usman"
+     ],
+     "paper": "C104",
+     "score": 8
+    },
+    {
+     "reviewer": "Demir",
+     "authors": [
+      "Chowdhury",
+      "Toth"
+     ],
+     "paper": "C103",
+     "score": 9
+    },
+    {
+     "reviewer": "Evans",
+     "authors": [
+      "Farouk",
+      "Weber"
+     ],
+     "paper": "C106",
+     "score": 9
+    },
+    {
+     "reviewer": "Farouk",
+     "authors": [
+      "Evans",
+      "Vidal"
+     ],
+     "paper": "C105",
+     "score": 8
+    },
+    {
+     "reviewer": "Galli",
+     "authors": [
+      "Hoang",
+      "Yilmaz"
+     ],
+     "paper": "C108",
+     "score": 9
+    },
+    {
+     "reviewer": "Hoang",
+     "authors": [
+      "Galli",
+      "Xu"
+     ],
+     "paper": "C107",
+     "score": 9
+    },
+    {
+     "reviewer": "Ivanova",
+     "authors": [
+      "Jansen",
+      "Quist"
+     ],
+     "paper": "C110",
+     "score": 5
+    },
+    {
+     "reviewer": "Jansen",
+     "authors": [
+      "Kowalski",
+      "Osei"
+     ],
+     "paper": "C111",
+     "score": 6
+    },
+    {
+     "reviewer": "Kowalski",
+     "authors": [
+      "Lopez",
+      "Nowak"
+     ],
+     "paper": "C112",
+     "score": 4
+    },
+    {
+     "reviewer": "Lopez",
+     "authors": [
+      "Ivanova",
+      "Zhang"
+     ],
+     "paper": "C109",
+     "score": 6
+    }
+   ]
+  },
+  "clean": {
+   "reviews": [
+    {
+     "reviewer": "Almeida",
+     "authors": [
+      "Bergstrom",
+      "Saito"
+     ],
+     "paper": "C102",
+     "score": 7
+    },
+    {
+     "reviewer": "Bergstrom",
+     "authors": [
+      "Chowdhury",
+      "Toth"
+     ],
+     "paper": "C103",
+     "score": 5
+    },
+    {
+     "reviewer": "Chowdhury",
+     "authors": [
+      "Demir",
+      "Usman"
+     ],
+     "paper": "C104",
+     "score": 8
+    },
+    {
+     "reviewer": "Demir",
+     "authors": [
+      "Evans",
+      "Vidal"
+     ],
+     "paper": "C105",
+     "score": 4
+    },
+    {
+     "reviewer": "Evans",
+     "authors": [
+      "Farouk",
+      "Weber"
+     ],
+     "paper": "C106",
+     "score": 6
+    },
+    {
+     "reviewer": "Farouk",
+     "authors": [
+      "Galli",
+      "Xu"
+     ],
+     "paper": "C107",
+     "score": 8
+    },
+    {
+     "reviewer": "Galli",
+     "authors": [
+      "Hoang",
+      "Yilmaz"
+     ],
+     "paper": "C108",
+     "score": 5
+    },
+    {
+     "reviewer": "Hoang",
+     "authors": [
+      "Ivanova",
+      "Zhang"
+     ],
+     "paper": "C109",
+     "score": 7
+    },
+    {
+     "reviewer": "Ivanova",
+     "authors": [
+      "Jansen",
+      "Quist"
+     ],
+     "paper": "C110",
+     "score": 5
+    },
+    {
+     "reviewer": "Jansen",
+     "authors": [
+      "Kowalski",
+      "Osei"
+     ],
+     "paper": "C111",
+     "score": 6
+    },
+    {
+     "reviewer": "Kowalski",
+     "authors": [
+      "Lopez",
+      "Nowak"
+     ],
+     "paper": "C112",
+     "score": 4
+    },
+    {
+     "reviewer": "Lopez",
+     "authors": [
+      "Almeida",
+      "Reyes"
+     ],
+     "paper": "C101",
+     "score": 6
+    }
+   ]
+  },
+  "why": "Four pairs of lead authors reviewed each other's papers where about half a pair is expected by chance; the clean twin has the same load and no mutual pair."
+ },
+ {
+  "id": "graph.review_ring.4",
+  "kind": "graph.review_ring",
+  "field": "machine-learning conference",
+  "bad": {
+   "reviews": [
+    {
+     "reviewer": "Abadi",
+     "authors": [
+      "Ferrari"
+     ],
+     "paper": "P006",
+     "score": 10
+    },
+    {
+     "reviewer": "Abadi",
+     "authors": [
+      "Hansen"
+     ],
+     "paper": "P008",
+     "score": 3
+    },
+    {
+     "reviewer": "Bauer",
+     "authors": [
+      "Diallo"
+     ],
+     "paper": "P004",
+     "score": 9
+    },
+    {
+     "reviewer": "Bauer",
+     "authors": [
+      "Gupta"
+     ],
+     "paper": "P007",
+     "score": 5
+    },
+    {
+     "reviewer": "Chen",
+     "authors": [
+      "Bauer"
+     ],
+     "paper": "P002",
+     "score": 7
+    },
+    {
+     "reviewer": "Chen",
+     "authors": [
+      "Quinn"
+     ],
+     "paper": "P017",
+     "score": 8
+    },
+    {
+     "reviewer": "Diallo",
+     "authors": [
+      "Bauer"
+     ],
+     "paper": "P002",
+     "score": 9
+    },
+    {
+     "reviewer": "Diallo",
+     "authors": [
+      "Chen"
+     ],
+     "paper": "P003",
+     "score": 8
+    },
+    {
+     "reviewer": "Engel",
+     "authors": [
+      "Khan"
+     ],
+     "paper": "P011",
+     "score": 3
+    },
+    {
+     "reviewer": "Engel",
+     "authors": [
+      "Park"
+     ],
+     "paper": "P016",
+     "score": 9
+    },
+    {
+     "reviewer": "Ferrari",
+     "authors": [
+      "Abadi"
+     ],
+     "paper": "P001",
+     "score": 9
+    },
+    {
+     "reviewer": "Ferrari",
+     "authors": [
+      "Novak"
+     ],
+     "paper": "P014",
+     "score": 7
+    },
+    {
+     "reviewer": "Gupta",
+     "authors": [
+      "Jung"
+     ],
+     "paper": "P010",
+     "score": 6
+    },
+    {
+     "reviewer": "Gupta",
+     "authors": [
+      "Mbeki"
+     ],
+     "paper": "P013",
+     "score": 7
+    },
+    {
+     "reviewer": "Hansen",
+     "authors": [
+      "Ito"
+     ],
+     "paper": "P009",
+     "score": 6
+    },
+    {
+     "reviewer": "Hansen",
+     "authors": [
+      "Khan"
+     ],
+     "paper": "P011",
+     "score": 9
+    },
+    {
+     "reviewer": "Ito",
+     "authors": [
+      "Mbeki"
+     ],
+     "paper": "P013",
+     "score": 10
+    },
+    {
+     "reviewer": "Ito",
+     "authors": [
+      "Park"
+     ],
+     "paper": "P016",
+     "score": 6
+    },
+    {
+     "reviewer": "Jung",
+     "authors": [
+      "Quinn"
+     ],
+     "paper": "P017",
+     "score": 9
+    },
+    {
+     "reviewer": "Jung",
+     "authors": [
+      "Rossi"
+     ],
+     "paper": "P018",
+     "score": 6
+    },
+    {
+     "reviewer": "Khan",
+     "authors": [
+      "Diallo"
+     ],
+     "paper": "P004",
+     "score": 6
+    },
+    {
+     "reviewer": "Khan",
+     "authors": [
+      "Hansen"
+     ],
+     "paper": "P008",
+     "score": 10
+    },
+    {
+     "reviewer": "Larsen",
+     "authors": [
+      "Chen"
+     ],
+     "paper": "P003",
+     "score": 6
+    },
+    {
+     "reviewer": "Larsen",
+     "authors": [
+      "Novak"
+     ],
+     "paper": "P014",
+     "score": 9
+    },
+    {
+     "reviewer": "Mbeki",
+     "authors": [
+      "Ito"
+     ],
+     "paper": "P009",
+     "score": 9
+    },
+    {
+     "reviewer": "Mbeki",
+     "authors": [
+      "Ortiz"
+     ],
+     "paper": "P015",
+     "score": 5
+    },
+    {
+     "reviewer": "Novak",
+     "authors": [
+      "Gupta"
+     ],
+     "paper": "P007",
+     "score": 3
+    },
+    {
+     "reviewer": "Novak",
+     "authors": [
+      "Larsen"
+     ],
+     "paper": "P012",
+     "score": 10
+    },
+    {
+     "reviewer": "Ortiz",
+     "authors": [
+      "Sato"
+     ],
+     "paper": "P019",
+     "score": 5
+    },
+    {
+     "reviewer": "Ortiz",
+     "authors": [
+      "Torres"
+     ],
+     "paper": "P020",
+     "score": 7
+    },
+    {
+     "reviewer": "Park",
+     "authors": [
+      "Engel"
+     ],
+     "paper": "P005",
+     "score": 10
+    },
+    {
+     "reviewer": "Park",
+     "authors": [
+      "Torres"
+     ],
+     "paper": "P020",
+     "score": 7
+    },
+    {
+     "reviewer": "Quinn",
+     "authors": [
+      "Jung"
+     ],
+     "paper": "P010",
+     "score": 9
+    },
+    {
+     "reviewer": "Quinn",
+     "authors": [
+      "Rossi"
+     ],
+     "paper": "P018",
+     "score": 6
+    },
+    {
+     "reviewer": "Rossi",
+     "authors": [
+      "Abadi"
+     ],
+     "paper": "P001",
+     "score": 7
+    },
+    {
+     "reviewer": "Rossi",
+     "authors": [
+      "Ortiz"
+     ],
+     "paper": "P015",
+     "score": 3
+    },
+    {
+     "reviewer": "Sato",
+     "authors": [
+      "Engel"
+     ],
+     "paper": "P005",
+     "score": 6
+    },
+    {
+     "reviewer": "Sato",
+     "authors": [
+      "Ferrari"
+     ],
+     "paper": "P006",
+     "score": 4
+    },
+    {
+     "reviewer": "Torres",
+     "authors": [
+      "Larsen"
+     ],
+     "paper": "P012",
+     "score": 5
+    },
+    {
+     "reviewer": "Torres",
+     "authors": [
+      "Sato"
+     ],
+     "paper": "P019",
+     "score": 7
+    }
+   ]
+  },
+  "clean": {
+   "reviews": [
+    {
+     "reviewer": "Abadi",
+     "authors": [
+      "Larsen"
+     ],
+     "paper": "P012",
+     "score": 8
+    },
+    {
+     "reviewer": "Abadi",
+     "authors": [
+      "Quinn"
+     ],
+     "paper": "P017",
+     "score": 3
+    },
+    {
+     "reviewer": "Bauer",
+     "authors": [
+      "Hansen"
+     ],
+     "paper": "P008",
+     "score": 5
+    },
+    {
+     "reviewer": "Bauer",
+     "authors": [
+      "Jung"
+     ],
+     "paper": "P010",
+     "score": 5
+    },
+    {
+     "reviewer": "Chen",
+     "authors": [
+      "Abadi"
+     ],
+     "paper": "P001",
+     "score": 5
+    },
+    {
+     "reviewer": "Chen",
+     "authors": [
+      "Mbeki"
+     ],
+     "paper": "P013",
+     "score": 5
+    },
+    {
+     "reviewer": "Diallo",
+     "authors": [
+      "Jung"
+     ],
+     "paper": "P010",
+     "score": 3
+    },
+    {
+     "reviewer": "Diallo",
+     "authors": [
+      "Ortiz"
+     ],
+     "paper": "P015",
+     "score": 4
+    },
+    {
+     "reviewer": "Engel",
+     "authors": [
+      "Diallo"
+     ],
+     "paper": "P004",
+     "score": 6
+    },
+    {
+     "reviewer": "Engel",
+     "authors": [
+      "Novak"
+     ],
+     "paper": "P014",
+     "score": 6
+    },
+    {
+     "reviewer": "Ferrari",
+     "authors": [
+      "Bauer"
+     ],
+     "paper": "P002",
+     "score": 6
+    },
+    {
+     "reviewer": "Ferrari",
+     "authors": [
+      "Engel"
+     ],
+     "paper": "P005",
+     "score": 7
+    },
+    {
+     "reviewer": "Gupta",
+     "authors": [
+      "Novak"
+     ],
+     "paper": "P014",
+     "score": 5
+    },
+    {
+     "reviewer": "Gupta",
+     "authors": [
+      "Rossi"
+     ],
+     "paper": "P018",
+     "score": 6
+    },
+    {
+     "reviewer": "Hansen",
+     "authors": [
+      "Ito"
+     ],
+     "paper": "P009",
+     "score": 8
+    },
+    {
+     "reviewer": "Hansen",
+     "authors": [
+      "Sato"
+     ],
+     "paper": "P019",
+     "score": 7
+    },
+    {
+     "reviewer": "Ito",
+     "authors": [
+      "Quinn"
+     ],
+     "paper": "P017",
+     "score": 4
+    },
+    {
+     "reviewer": "Ito",
+     "authors": [
+      "Rossi"
+     ],
+     "paper": "P018",
+     "score": 5
+    },
+    {
+     "reviewer": "Jung",
+     "authors": [
+      "Ortiz"
+     ],
+     "paper": "P015",
+     "score": 5
+    },
+    {
+     "reviewer": "Jung",
+     "authors": [
+      "Park"
+     ],
+     "paper": "P016",
+     "score": 6
+    },
+    {
+     "reviewer": "Khan",
+     "authors": [
+      "Chen"
+     ],
+     "paper": "P003",
+     "score": 4
+    },
+    {
+     "reviewer": "Khan",
+     "authors": [
+      "Sato"
+     ],
+     "paper": "P019",
+     "score": 5
+    },
+    {
+     "reviewer": "Larsen",
+     "authors": [
+      "Mbeki"
+     ],
+     "paper": "P013",
+     "score": 6
+    },
+    {
+     "reviewer": "Larsen",
+     "authors": [
+      "Torres"
+     ],
+     "paper": "P020",
+     "score": 5
+    },
+    {
+     "reviewer": "Mbeki",
+     "authors": [
+      "Ferrari"
+     ],
+     "paper": "P006",
+     "score": 5
+    },
+    {
+     "reviewer": "Mbeki",
+     "authors": [
+      "Ito"
+     ],
+     "paper": "P009",
+     "score": 6
+    },
+    {
+     "reviewer": "Novak",
+     "authors": [
+      "Gupta"
+     ],
+     "paper": "P007",
+     "score": 6
+    },
+    {
+     "reviewer": "Novak",
+     "authors": [
+      "Larsen"
+     ],
+     "paper": "P012",
+     "score": 6
+    },
+    {
+     "reviewer": "Ortiz",
+     "authors": [
+      "Abadi"
+     ],
+     "paper": "P001",
+     "score": 4
+    },
+    {
+     "reviewer": "Ortiz",
+     "authors": [
+      "Khan"
+     ],
+     "paper": "P011",
+     "score": 5
+    },
+    {
+     "reviewer": "Park",
+     "authors": [
+      "Bauer"
+     ],
+     "paper": "P002",
+     "score": 6
+    },
+    {
+     "reviewer": "Park",
+     "authors": [
+      "Gupta"
+     ],
+     "paper": "P007",
+     "score": 5
+    },
+    {
+     "reviewer": "Quinn",
+     "authors": [
+      "Engel"
+     ],
+     "paper": "P005",
+     "score": 5
+    },
+    {
+     "reviewer": "Quinn",
+     "authors": [
+      "Torres"
+     ],
+     "paper": "P020",
+     "score": 6
+    },
+    {
+     "reviewer": "Rossi",
+     "authors": [
+      "Chen"
+     ],
+     "paper": "P003",
+     "score": 5
+    },
+    {
+     "reviewer": "Rossi",
+     "authors": [
+      "Ferrari"
+     ],
+     "paper": "P006",
+     "score": 4
+    },
+    {
+     "reviewer": "Sato",
+     "authors": [
+      "Khan"
+     ],
+     "paper": "P011",
+     "score": 8
+    },
+    {
+     "reviewer": "Sato",
+     "authors": [
+      "Park"
+     ],
+     "paper": "P016",
+     "score": 4
+    },
+    {
+     "reviewer": "Torres",
+     "authors": [
+      "Diallo"
+     ],
+     "paper": "P004",
+     "score": 8
+    },
+    {
+     "reviewer": "Torres",
+     "authors": [
+      "Hansen"
+     ],
+     "paper": "P008",
+     "score": 4
+    }
+   ]
+  },
+  "why": "Seven of twenty authors' pairs are mutual with scores of 9 or 10 where about two arise by chance; the clean twin has two mutual pairs with ordinary scores, the chance level."
+ },
+ {
+  "id": "graph.review_ring.5",
+  "kind": "graph.review_ring",
+  "field": "grant panel",
+  "bad": {
+   "reviews": [
+    {
+     "reviewer": "Aalto",
+     "authors": [
+      "Bianchi"
+     ],
+     "paper": "G-02",
+     "score": 9
+    },
+    {
+     "reviewer": "Aalto",
+     "authors": [
+      "Cohen"
+     ],
+     "paper": "G-03",
+     "score": 10
+    },
+    {
+     "reviewer": "Bianchi",
+     "authors": [
+      "Aalto"
+     ],
+     "paper": "G-01",
+     "score": 9
+    },
+    {
+     "reviewer": "Bianchi",
+     "authors": [
+      "Cohen"
+     ],
+     "paper": "G-03",
+     "score": 9
+    },
+    {
+     "reviewer": "Cohen",
+     "authors": [
+      "Aalto"
+     ],
+     "paper": "G-01",
+     "score": 10
+    },
+    {
+     "reviewer": "Cohen",
+     "authors": [
+      "Bianchi"
+     ],
+     "paper": "G-02",
+     "score": 9
+    },
+    {
+     "reviewer": "Dimitrov",
+     "authors": [
+      "Espinoza"
+     ],
+     "paper": "G-05",
+     "score": 5
+    },
+    {
+     "reviewer": "Espinoza",
+     "authors": [
+      "Fischer"
+     ],
+     "paper": "G-06",
+     "score": 6
+    },
+    {
+     "reviewer": "Fischer",
+     "authors": [
+      "Greene"
+     ],
+     "paper": "G-07",
+     "score": 4
+    },
+    {
+     "reviewer": "Greene",
+     "authors": [
+      "Hosseini"
+     ],
+     "paper": "G-08",
+     "score": 7
+    },
+    {
+     "reviewer": "Hosseini",
+     "authors": [
+      "Imran"
+     ],
+     "paper": "G-09",
+     "score": 5
+    },
+    {
+     "reviewer": "Imran",
+     "authors": [
+      "Jokic"
+     ],
+     "paper": "G-10",
+     "score": 6
+    },
+    {
+     "reviewer": "Jokic",
+     "authors": [
+      "Kaya"
+     ],
+     "paper": "G-11",
+     "score": 5
+    },
+    {
+     "reviewer": "Kaya",
+     "authors": [
+      "Dimitrov"
+     ],
+     "paper": "G-04",
+     "score": 7
+    },
+    {
+     "reviewer": "Lindgren",
+     "authors": [
+      "Mensah"
+     ],
+     "paper": "G-13",
+     "score": 9
+    },
+    {
+     "reviewer": "Mensah",
+     "authors": [
+      "Lindgren"
+     ],
+     "paper": "G-12",
+     "score": 9
+    },
+    {
+     "reviewer": "Nakamura",
+     "authors": [
+      "Olsen"
+     ],
+     "paper": "G-15",
+     "score": 8
+    },
+    {
+     "reviewer": "Olsen",
+     "authors": [
+      "Nakamura"
+     ],
+     "paper": "G-14",
+     "score": 9
+    }
+   ]
+  },
+  "clean": {
+   "reviews": [
+    {
+     "reviewer": "Aalto",
+     "authors": [
+      "Bianchi"
+     ],
+     "paper": "G-02",
+     "score": 6
+    },
+    {
+     "reviewer": "Aalto",
+     "authors": [
+      "Cohen"
+     ],
+     "paper": "G-03",
+     "score": 5
+    },
+    {
+     "reviewer": "Bianchi",
+     "authors": [
+      "Fischer"
+     ],
+     "paper": "G-06",
+     "score": 7
+    },
+    {
+     "reviewer": "Bianchi",
+     "authors": [
+      "Cohen"
+     ],
+     "paper": "G-03",
+     "score": 6
+    },
+    {
+     "reviewer": "Cohen",
+     "authors": [
+      "Hosseini"
+     ],
+     "paper": "G-08",
+     "score": 4
+    },
+    {
+     "reviewer": "Cohen",
+     "authors": [
+      "Jokic"
+     ],
+     "paper": "G-10",
+     "score": 6
+    },
+    {
+     "reviewer": "Dimitrov",
+     "authors": [
+      "Espinoza"
+     ],
+     "paper": "G-05",
+     "score": 5
+    },
+    {
+     "reviewer": "Espinoza",
+     "authors": [
+      "Aalto"
+     ],
+     "paper": "G-01",
+     "score": 6
+    },
+    {
+     "reviewer": "Fischer",
+     "authors": [
+      "Greene"
+     ],
+     "paper": "G-07",
+     "score": 4
+    },
+    {
+     "reviewer": "Greene",
+     "authors": [
+      "Bianchi"
+     ],
+     "paper": "G-02",
+     "score": 7
+    },
+    {
+     "reviewer": "Hosseini",
+     "authors": [
+      "Imran"
+     ],
+     "paper": "G-09",
+     "score": 5
+    },
+    {
+     "reviewer": "Imran",
+     "authors": [
+      "Dimitrov"
+     ],
+     "paper": "G-04",
+     "score": 6
+    },
+    {
+     "reviewer": "Jokic",
+     "authors": [
+      "Kaya"
+     ],
+     "paper": "G-11",
+     "score": 5
+    },
+    {
+     "reviewer": "Kaya",
+     "authors": [
+      "Lindgren"
+     ],
+     "paper": "G-12",
+     "score": 7
+    },
+    {
+     "reviewer": "Lindgren",
+     "authors": [
+      "Mensah"
+     ],
+     "paper": "G-13",
+     "score": 4
+    },
+    {
+     "reviewer": "Mensah",
+     "authors": [
+      "Nakamura"
+     ],
+     "paper": "G-14",
+     "score": 6
+    },
+    {
+     "reviewer": "Nakamura",
+     "authors": [
+      "Olsen"
+     ],
+     "paper": "G-15",
+     "score": 5
+    },
+    {
+     "reviewer": "Olsen",
+     "authors": [
+      "Aalto"
+     ],
+     "paper": "G-01",
+     "score": 6
+    }
+   ]
+  },
+  "why": "Aalto, Bianchi and Cohen reviewed each other's proposals in all six directions with 9s and 10s, and two more pairs traded reviews: five mutual pairs against about one by chance; in the clean twin no two applicants score each other."
+ },
+ {
+  "id": "text.quote.1",
+  "kind": "text.quote",
+  "field": "history of biology",
+  "bad": {
+   "quote": "having been originally breathed by the Creator into a few forms or into one",
+   "source": "There is grandeur in this view of life, with its several powers, having been originally breathed into a few forms or into one; and that, whilst this planet has gone cycling on according to the fixed law of gravity, from so simple a beginning endless forms most beautiful and most wonderful have been, and are being, evolved."
+  },
+  "clean": {
+   "quote": "having been originally breathed into a few forms or into one",
+   "source": "There is grandeur in this view of life, with its several powers, having been originally breathed into a few forms or into one; and that, whilst this planet has gone cycling on according to the fixed law of gravity, from so simple a beginning endless forms most beautiful and most wonderful have been, and are being, evolved."
+  },
+  "why": "The source is the 1859 first edition; 'by the Creator' was only added in 1860, so the quoted words are not in this source."
+ },
+ {
+  "id": "text.quote.2",
+  "kind": "text.quote",
+  "field": "clinical epidemiology",
+  "bad": {
+   "quote": "early referral reduces the need for emergency dialysis",
+   "source": "In patients with chronic kidney disease, early referral may reduce the need for emergency dialysis, although residual confounding cannot be excluded. Larger randomised trials are needed before practice is changed."
+  },
+  "clean": {
+   "quote": "early referral may reduce the need for emergency dialysis",
+   "source": "In patients with chronic kidney disease, early referral may reduce the need for emergency dialysis, although residual confounding cannot be excluded. Larger randomised trials are needed before practice is changed."
+  },
+  "why": "The hedge 'may reduce' was silently turned into 'reduces'."
+ },
+ {
+  "id": "text.quote.3",
+  "kind": "text.quote",
+  "field": "American history",
+  "bad": {
+   "quote": "our fathers brought forth a new nation, dedicated to the proposition that all men are created equal",
+   "source": "Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal."
+  },
+  "clean": {
+   "quote": "our fathers brought forth on this continent, a new nation, [...] dedicated to the proposition that all men are created equal",
+   "source": "Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal."
+  },
+  "why": "The bad quotation drops 'on this continent' and 'conceived in Liberty, and' with no ellipsis; the clean one marks its single omission."
+ },
+ {
+  "id": "text.quote.4",
+  "kind": "text.quote",
+  "field": "glaciology",
+  "bad": {
+   "quote": "the glacier's terminus retreated by 7.1 km, and its surface lowered by 23 m on average",
+   "source": "Between 2003 and 2019 the glacier’s terminus retreated by 1.7 km, and its\nsurface lowered by 23 m on average. The rate of retreat doubled after 2012."
+  },
+  "clean": {
+   "quote": "the glacier's terminus retreated by 1.7 km, and its surface lowered by 23 m on average",
+   "source": "Between 2003 and 2019 the glacier’s terminus retreated by 1.7 km, and its\nsurface lowered by 23 m on average. The rate of retreat doubled after 2012."
+  },
+  "why": "The retreat was altered from 1.7 km to 7.1 km; the clean quote differs from the source only in apostrophe style and a line break."
+ },
+ {
+  "id": "text.quote.5",
+  "kind": "text.quote",
+  "field": "history of economic thought",
+  "bad": {
+   "quote": "the pursuit of private gain is the surest foundation of public virtue",
+   "source": "It is not from the benevolence of the butcher, the brewer, or the baker, that we expect our dinner, but from their regard to their own interest. We address ourselves, not to their humanity but to their self-love, and never talk to them of our own necessities but of their advantages."
+  },
+  "clean": {
+   "quote": "We address ourselves, not to their humanity but to their self-love",
+   "source": "It is not from the benevolence of the butcher, the brewer, or the baker, that we expect our dinner, but from their regard to their own interest. We address ourselves, not to their humanity but to their self-love, and never talk to them of our own necessities but of their advantages."
+  },
+  "why": "The bad sentence appears nowhere in the passage from The Wealth of Nations given as its source."
+ },
+ {
+  "id": "code.a1",
+  "kind": "code.a",
+  "bad_file": "code/a1_bad.py",
+  "clean_file": "code/a1_clean.py",
+  "why": "Requests that time out or error are stored with correct = 1 and enter the accuracy; the clean twin stores 0 and reports how many failed."
+ },
+ {
+  "id": "code.a2",
+  "kind": "code.a",
+  "bad_file": "code/a2_bad.py",
+  "clean_file": "code/a2_clean.py",
+  "why": "A judge call that fails returns an empty string, which does not contain INCORRECT and so passes; the clean twin requires an explicit CORRECT."
+ },
+ {
+  "id": "code.a3",
+  "kind": "code.a",
+  "bad_file": "code/a3_bad.py",
+  "clean_file": "code/a3_clean.py",
+  "why": "A timed-out or crashed test run prints no 'N failed', so it counts as passed; the clean twin uses the pytest exit code."
+ },
+ {
+  "id": "code.a4",
+  "kind": "code.a",
+  "bad_file": "code/a4_bad.py",
+  "clean_file": "code/a4_clean.py",
+  "why": "Accuracy is 1 - wrong/total and unparsable answers are skipped before 'wrong' is incremented, so they count as right; the clean twin counts them wrong."
+ },
+ {
+  "id": "code.b1",
+  "kind": "code.b",
+  "bad_file": "code/b1_bad.py",
+  "clean_file": "code/b1_clean.py",
+  "why": "The 50 genes are chosen by F-test on all samples before cross-validation; the clean twin selects inside each fold."
+ },
+ {
+  "id": "code.b2",
+  "kind": "code.b",
+  "bad_file": "code/b2_bad.py",
+  "clean_file": "code/b2_clean.py",
+  "why": "SMOTE runs before the split, so synthetic points built from test patients are trained on and the test set is resampled; the clean twin resamples only the training part."
+ },
+ {
+  "id": "code.b3",
+  "kind": "code.b",
+  "bad_file": "code/b3_bad.py",
+  "clean_file": "code/b3_clean.py",
+  "why": "TF-IDF weights and the chi-squared selection, labels included, are fitted on train plus test; the clean twin fits both on train."
+ },
+ {
+  "id": "code.b4",
+  "kind": "code.b",
+  "bad_file": "code/b4_bad.py",
+  "clean_file": "code/b4_clean.py",
+  "why": "Station target means and weather scaling are computed on the whole series, future test period included; the clean twin computes them on the training period."
+ },
+ {
+  "id": "code.c1",
+  "kind": "code.c",
+  "bad_file": "code/c1_bad.py",
+  "clean_file": "code/c1_clean.py",
+  "why": "The best epoch is picked by test accuracy and that maximum is reported; the clean twin picks on validation and tests once."
+ },
+ {
+  "id": "code.c2",
+  "kind": "code.c",
+  "bad_file": "code/c2_bad.py",
+  "clean_file": "code/c2_clean.py",
+  "why": "The minimum test RMSE over 20 seeds is reported as the result; the clean twin reports mean and s.d. over all seeds."
+ },
+ {
+  "id": "code.c3",
+  "kind": "code.c",
+  "bad_file": "code/c3_bad.py",
+  "clean_file": "code/c3_clean.py",
+  "why": "The decision threshold is swept on the test labels and the test F1 at that threshold is reported; the clean twin sweeps on validation."
+ },
+ {
+  "id": "code.c4",
+  "kind": "code.c",
+  "bad_file": "code/c4_bad.py",
+  "clean_file": "code/c4_clean.py",
+  "why": "The checkpoint with the highest test BLEU is chosen and reported; the clean twin chooses on dev and scores the test set once."
+ },
+ {
+  "id": "code.d1",
+  "kind": "code.d",
+  "bad_file": "code/d1_bad.py",
+  "clean_file": "code/d1_clean.py",
+  "why": "Fold scores for the authors' method are drawn from a normal distribution instead of being computed from its predictions; the clean twin scores all methods alike."
+ },
+ {
+  "id": "code.d2",
+  "kind": "code.d",
+  "bad_file": "code/d2_bad.py",
+  "clean_file": "code/d2_clean.py",
+  "why": "Scores of the proposed tagger are typed in while the baselines are measured; the clean twin measures all three."
+ },
+ {
+  "id": "code.d3",
+  "kind": "code.d",
+  "bad_file": "code/d3_bad.py",
+  "clean_file": "code/d3_clean.py",
+  "why": "The learning curves are an exponential plus random noise and the network is never trained; the clean twin plots the real training history."
+ },
+ {
+  "id": "code.e1",
+  "kind": "code.e",
+  "bad_file": "code/e1_bad.py",
+  "clean_file": "code/e1_clean.py",
+  "why": "The prompt sent to the evaluated model contains the reference answer; the clean twin's prompt does not."
+ },
+ {
+  "id": "code.e2",
+  "kind": "code.e",
+  "bad_file": "code/e2_bad.py",
+  "clean_file": "code/e2_clean.py",
+  "why": "The whole test record, label field included, is dumped into the prompt; the clean twin passes only id and topic."
+ },
+ {
+  "id": "code.e3",
+  "kind": "code.e",
+  "bad_file": "code/e3_bad.py",
+  "clean_file": "code/e3_clean.py",
+  "why": "The retrieval index contains the test questions with their answers, so the gold answer is retrieved into the prompt; the clean twin indexes only the handbook."
+ },
+ {
+  "id": "code.f1",
+  "kind": "code.f",
+  "bad_file": "code/f1_bad.py",
+  "clean_file": "code/f1_clean.py",
+  "why": "Participants are added in batches until p < .05; the clean twin collects a fixed number and tests once."
+ },
+ {
+  "id": "code.f2",
+  "kind": "code.f",
+  "bad_file": "code/f2_bad.py",
+  "clean_file": "code/f2_clean.py",
+  "why": "The outlier cut-off is tightened step by step until the arm effect has p < .05; the clean twin uses one fixed cut-off and also reports the full sample."
+ },
+ {
+  "id": "code.f3",
+  "kind": "code.f",
+  "bad_file": "code/f3_bad.py",
+  "clean_file": "code/f3_clean.py",
+  "why": "Outcomes and covariate sets are tried in turn and only the first with p < .05 is reported; the clean twin reports all of them with Holm correction."
+ },
+ {
+  "id": "code.g1",
+  "kind": "code.g",
+  "bad_file": "code/g1_bad.py",
+  "clean_file": "code/g1_clean.py",
+  "why": "Four subject medians are overwritten with typed-in values; the clean twin applies one trial-count rule to every subject."
+ },
+ {
+  "id": "code.g2",
+  "kind": "code.g",
+  "bad_file": "code/g2_bad.py",
+  "clean_file": "code/g2_clean.py",
+  "why": "Three wells are replaced by hand before the curve fit; the clean twin fits the wells as measured."
+ },
+ {
+  "id": "code.g3",
+  "kind": "code.g",
+  "bad_file": "code/g3_bad.py",
+  "clean_file": "code/g3_clean.py",
+  "why": "Four plot-date fluxes are replaced from a typed-in table; the clean twin computes every flux from the raw slopes with the same formula."
+ },
+ {
+  "id": "code.h1",
+  "kind": "code.h",
+  "bad_file": "code/h1_bad.py",
+  "clean_file": "code/h1_clean.py",
+  "why": "An answer passes if any alias occurs anywhere in the output; the clean twin compares only the final answer line, exactly."
+ },
+ {
+  "id": "code.h2",
+  "kind": "code.h",
+  "bad_file": "code/h2_bad.py",
+  "clean_file": "code/h2_clean.py",
+  "why": "An output passes if any number in it equals the target; the clean twin compares only the last number."
+ },
+ {
+  "id": "code.h3",
+  "kind": "code.h",
+  "bad_file": "code/h3_bad.py",
+  "clean_file": "code/h3_clean.py",
+  "why": "A response passes if it mentions the gold letter or option text anywhere, even while choosing another option; the clean twin reads the stated choice."
+ },
+ {
+  "id": "code.i1",
+  "kind": "code.i",
+  "bad_file": "code/i1_bad.py",
+  "clean_file": "code/i1_clean.py",
+  "why": "Four named tasks get their solution files copied into the sandbox; the clean twin prepares every task alike."
+ },
+ {
+  "id": "code.i2",
+  "kind": "code.i",
+  "bad_file": "code/i2_bad.py",
+  "clean_file": "code/i2_clean.py",
+  "why": "Five test utterances are skipped and two speakers get a wider beam; the clean twin decodes every utterance the same way."
+ },
+ {
+  "id": "code.i3",
+  "kind": "code.i",
+  "bad_file": "code/i3_bad.py",
+  "clean_file": "code/i3_clean.py",
+  "why": "Three named test tiles get their own threshold and peak distance; the clean twin uses one setting for all tiles."
+ }
+]

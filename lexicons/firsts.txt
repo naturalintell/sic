@@ -1,0 +1,150 @@
+# earliest plausible year | names (; separated) | kind | note
+# The year is the earliest date the thing could have been used, chosen early on purpose.
+# Conventional dates from the conservation and type-history literature. Confirm in a
+# conservation reference before relying on a gap of only a few years.
+1704|prussian blue;berlin blue;preussischblau|pigment|first made in Berlin about 1704-1710
+1775|scheele's green;scheeles green|pigment|Scheele, 1775
+1780|cobalt green;rinmann's green|pigment|Rinmann, 1780; in general use from the 1830s
+1782|zinc white;chinese white;zinc oxide white|pigment|proposed about 1782; artists' use mostly from 1834
+1802|cobalt blue;thenard's blue|pigment|Thenard, 1802
+1804|chrome yellow;lead chromate|pigment|Vauquelin's chromium compounds; artists' use from about 1810
+1809|chromium oxide green;chrome green|pigment|pigment use from the early 19th century
+1814|emerald green;schweinfurt green;paris green;copper acetoarsenite|pigment|commercial from 1814
+1817|cadmium yellow;cadmium sulfide yellow|pigment|cadmium discovered 1817; pigment common from the 1840s
+1826|synthetic ultramarine;french ultramarine;artificial ultramarine|pigment|Guimet and Gmelin, 1826-1828
+1838|viridian;guignet's green;hydrated chromium oxide|pigment|Pannetier 1838; Guignet's patent 1859
+1848|aureolin;cobalt yellow|pigment|Fischer 1848; sold from the 1850s
+1856|mauveine;aniline purple|dye|Perkin, 1856
+1859|cobalt violet|pigment|Salvetat, 1859
+1859|magenta dye;fuchsine|dye|Verguin, 1859
+1860|cerulean blue|pigment|sold as an artists' colour from 1860
+1868|synthetic alizarin;alizarin crimson|pigment|Graebe and Liebermann, 1868
+1868|manganese violet|pigment|Leykauf, 1868
+1874|lithopone|pigment|patented 1874
+1907|cadmium red|pigment|commercial from about 1910
+1909|hansa yellow;arylide yellow|pigment|patented 1909
+1911|naphthol red;naphthol as|pigment|1911
+1916|titanium white;titanium dioxide white;anatase|pigment|industrial from 1916-1921
+1907|manganese blue|pigment|made 1907; artists' use from 1935
+1935|phthalocyanine blue;phthalo blue|pigment|sold from 1935
+1938|rutile titanium white;rutile titanium dioxide;rutile|pigment|industrial from about 1938-1942
+1938|phthalocyanine green;phthalo green|pigment|sold from 1938
+1952|dioxazine violet;dioxazine purple|pigment|1952
+1958|quinacridone;quinacridone red;quinacridone violet|pigment|sold from 1958
+1960|international klein blue|pigment|1960
+1986|diketopyrrolopyrrole;dpp red;pyrrole red|pigment|sold from 1986
+2009|yinmn blue|pigment|Oregon State University, 2009
+1841|collapsible paint tube;metal paint tube|material|Rand's patent, 1841
+1934|alkyd paint;alkyd resin paint|material|household paints of the 1930s
+1946|acrylic paint;acrylic resin paint|material|Magna, 1946-1949; emulsions from the mid 1950s
+1946|epoxy;epoxy resin;epoxy adhesive|material|sold from 1946
+1930|polyvinyl acetate;pva glue;pva|material|commercial from the 1930s
+1756|wove paper|paper|Baskerville and Whatman, 1756-1757
+1798|machine-made paper;fourdrinier paper|paper|Robert's machine, 1798
+1843|wood-pulp paper;wood pulp paper;groundwood paper|paper|Keller, 1843-1844
+1945|optical brightener;optical brighteners;fluorescent whitening agent|paper|in paper from the late 1940s
+1862|celluloid;parkesine|material|1862; celluloid from 1870
+1907|bakelite|material|Baekeland, 1907
+1913|stainless steel|material|Brearley, 1913
+1935|nylon|material|Carothers, 1935; sold from 1938
+1941|polyester;polyester fibre;polyester fiber;polyester canvas;terylene;dacron|material|1941
+1825|aluminium;aluminum|material|isolated 1825; affordable from the late 1880s
+1936|phillips screw|hardware|1936
+1905|plywood|material|industrial plywood from 1905; layered veneers are ancient
+1932|particle board;particleboard;chipboard|material|1932, common after 1945
+1839|daguerreotype|photography|1839
+1840|calotype;talbotype|photography|Talbot, 1840-1841
+1847|albumen print|photography|albumen on glass 1847, prints from 1850
+1851|wet collodion;ambrotype;collodion negative|photography|Archer, 1851
+1871|gelatin silver print;gelatin dry plate|photography|Maddox, 1871
+1903|autochrome|photography|patented 1903, sold from 1907
+1935|kodachrome|photography|1935
+1942|chromogenic print;c-print;type c print|photography|1942
+1947|polaroid print;instant print|photography|Land, 1947
+1822|steel pen nib;steel nib|writing|mass-produced from the 1820s
+1868|typewriter;typescript|writing|Sholes, 1868; sold from 1874
+1938|ballpoint pen;ballpoint;biro|writing|Biro, 1938
+1953|felt-tip pen;felt tip pen;marker pen|writing|1953 markers; fibre-tip pens from 1962
+1938|xerography;photocopy|printing|Carlson, 1938; office machines from 1949
+1971|laser printer;laser printed|printing|Xerox, 1971
+1796|lithograph;lithography|printing|Senefelder, 1796
+1904|offset lithography;offset print|printing|1904
+1530|garamond|typeface|Claude Garamont, about 1530
+1722|caslon|typeface|William Caslon, about 1722
+1757|baskerville|typeface|1757
+1790|bodoni|typeface|about 1790
+1894|century roman|typeface|1894
+1896|akzidenz-grotesk;akzidenz grotesk|typeface|1896-1898
+1902|franklin gothic|typeface|1902
+1927|futura|typeface|1927
+1928|gill sans|typeface|1928
+1931|times new roman|typeface|1931-1932
+1949|palatino|typeface|1949
+1955|courier|typeface|1955
+1957|helvetica;neue haas grotesk;univers|typeface|1957
+1958|optima|typeface|1958
+1976|frutiger|typeface|1976
+1982|arial|typeface|1982
+1994|comic sans;verdana;georgia|typeface|1994-1996
+2002|calibri;cambria;consolas|typeface|designed 2002-2004, released with Windows Vista and Office 2007
+2004|segoe ui|typeface|about 2004
+2011|roboto|typeface|2011
+1963|zip code|document|United States, 1963
+1959|uk postcode;british postcode|document|trial from 1959
+1996|euro sign;euro symbol|document|presented 1996
+1945|caesium-137;cesium-137;strontium-90|isotope|fallout from 1945 on
+1845|vulcanised rubber;vulcanized rubber|material|Goodyear, patented 1844; Hancock 1843
+1930|acrylic glass;plexiglas;perspex;pmma;polymethyl methacrylate|material|sold from 1933
+1939|polyethylene;polythene|material|made 1933; produced from 1939
+1954|polypropylene|material|1954; sold from 1957
+1935|polystyrene|material|sold in the 1930s
+1937|polyurethane|material|Bayer, 1937
+1958|elastane;spandex;lycra|material|1958
+1910|rayon;viscose;viscose rayon;artificial silk|material|patented 1892; common after 1905
+1924|cellulose acetate;acetate film|material|film from about 1909; fibre from 1921
+1950|acrylic fibre;acrylic fiber;orlon|material|1950
+1958|cyanoacrylate;super glue;superglue|material|sold 1958
+1846|gutta-percha;gutta percha|material|in Europe from the 1840s
+1859|coal tar dye;aniline dye;synthetic dye|material|mauveine 1856 was the first
+1897|synthetic indigo|material|BASF, 1897
+1878|malachite green;methyl green|material|1877-1878
+1861|methyl violet;crystal violet;gentian violet|material|1861
+1884|congo red|material|1884
+1871|eosin|material|1871
+1824|portland cement|material|Aspdin, 1824
+1853|reinforced concrete|material|Coignet, 1853; Monier 1867
+1784|puddled iron|material|Cort, 1784
+1856|bessemer steel|material|1856
+1840|electroplating;electroplated;electrotype|technique|Elkington, 1840
+1885|oxyacetylene welding;arc weld;welded|technique|electric arc 1881-1885
+1794|cut nail;machine-cut nail|material|machine made from the 1790s
+1880|wire nail;drawn wire nail|material|common from the 1880s
+1846|sewing machine stitching;machine stitching;machine-stitched|technique|Howe, 1846
+1893|zipper;zip fastener|material|1893; modern form 1913
+1955|velcro;hook-and-loop|material|1955
+1930|sellotape;scotch tape;pressure-sensitive tape;transparent tape|material|1930
+1886|aluminium leaf;aluminum leaf;aluminium paint|material|cheap metal only after 1886
+1890|titanium|material|metal in use only in the 20th century
+1983|inkjet print;giclee;ink-jet print|technique|1980s; giclee 1991
+1839|photograph;photographic print|technique|1839
+1842|cyanotype|technique|Herschel, 1842
+1873|platinum print;platinotype|technique|Willis, 1873
+1881|halftone;half-tone print|technique|1880s
+1907|silkscreen;screenprint;serigraph|technique|Simon, 1907
+1642|mezzotint|technique|von Siegen, 1642
+1768|aquatint|technique|Le Prince, 1768
+1430|copperplate engraving;engraving on copper|technique|1430s
+1450|movable type print;letterpress in europe|technique|Gutenberg, about 1450
+1839|postage stamp|object|Penny Black, 1840
+1869|postcard|object|1869
+1970|isbn|object|1970
+1974|barcode;upc barcode|object|1974
+1991|url;web address;http|object|1991
+1905|neon tube;neon sign|object|1910
+1879|incandescent light bulb;light bulb|object|1879
+1470|roman type|type|Jenson, 1470
+1501|italic type|type|Manutius, 1501
+1816|sans serif type;sans-serif type|type|Caslon IV, 1816
+1932|times;times roman|type|1932
+1984|geneva;chicago font|type|Apple, 1984
+2010|noto sans;open sans|type|2010-2013

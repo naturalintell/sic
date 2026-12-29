@@ -1,0 +1,184 @@
+{
+ "planted_copies": {
+  "medium_or_above": {
+   "plain": [
+    15,
+    20
+   ],
+   "within figure": [
+    49,
+    90
+   ],
+   "ALL": [
+    106,
+    180
+   ],
+   "mirror": [
+    14,
+    20
+   ],
+   "across figures": [
+    57,
+    90
+   ],
+   "rotate180": [
+    12,
+    20
+   ],
+   "rotate90": [
+    11,
+    20
+   ],
+   "rotate_small": [
+    8,
+    20
+   ],
+   "rescale": [
+    14,
+    20
+   ],
+   "contrast": [
+    8,
+    20
+   ],
+   "blur": [
+    11,
+    20
+   ],
+   "noise": [
+    13,
+    20
+   ]
+  },
+  "any_severity": {
+   "plain": [
+    15,
+    20
+   ],
+   "within figure": [
+    50,
+    90
+   ],
+   "ALL": [
+    113,
+    180
+   ],
+   "mirror": [
+    15,
+    20
+   ],
+   "across figures": [
+    63,
+    90
+   ],
+   "rotate180": [
+    13,
+    20
+   ],
+   "rotate90": [
+    11,
+    20
+   ],
+   "rotate_small": [
+    8,
+    20
+   ],
+   "rescale": [
+    15,
+    20
+   ],
+   "contrast": [
+    9,
+    20
+   ],
+   "blur": [
+    12,
+    20
+   ],
+   "noise": [
+    15,
+    20
+   ]
+  }
+ },
+ "clean_controls": {
+  "papers": 200,
+  "figures": 888,
+  "papers_with_copy_or_duplicate_at_medium_or_above": 13,
+  "papers_with_erased_patch": 5
+ },
+ "erased_patches": {
+  "seed": 2,
+  "caught": {
+   "hits": 65,
+   "of": 100,
+   "rate": 0.65,
+   "ci95": [
+    0.5525,
+    0.7364
+   ]
+  }
+ },
+ "baselines": {
+  "orb_6": {
+   "caught": 38,
+   "cases": 180,
+   "clean_papers_flagged": 196,
+   "clean_papers": 200
+  },
+  "orb_8": {
+   "caught": 37,
+   "cases": 180,
+   "clean_papers_flagged": 195,
+   "clean_papers": 200
+  },
+  "orb_10": {
+   "caught": 37,
+   "cases": 180,
+   "clean_papers_flagged": 194,
+   "clean_papers": 200
+  },
+  "orb_12": {
+   "caught": 36,
+   "cases": 180,
+   "clean_papers_flagged": 192,
+   "clean_papers": 200
+  },
+  "orb_15": {
+   "caught": 32,
+   "cases": 180,
+   "clean_papers_flagged": 190,
+   "clean_papers": 200
+  },
+  "orb_20": {
+   "caught": 26,
+   "cases": 180,
+   "clean_papers_flagged": 189,
+   "clean_papers": 200
+  },
+  "orb_30": {
+   "caught": 20,
+   "cases": 180,
+   "clean_papers_flagged": 186,
+   "clean_papers": 200
+  },
+  "orb_50": {
+   "caught": 15,
+   "cases": 180,
+   "clean_papers_flagged": 171,
+   "clean_papers": 200
+  },
+  "phash_4": {
+   "caught": 0,
+   "cases": 180,
+   "clean_papers_flagged": 14,
+   "clean_papers": 200
+  },
+  "phash_8": {
+   "caught": 0,
+   "cases": 180,
+   "clean_papers_flagged": 19,
+   "clean_papers": 200
+  }
+ }
+}

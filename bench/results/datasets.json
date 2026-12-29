@@ -1,0 +1,74 @@
+{
+ "seed": 3,
+ "files": 300,
+ "clean_flagged": 28,
+ "clean_flagged_ci": [
+  0.0654,
+  0.1316
+ ],
+ "clean_by_check": {
+  "data.decimal_repeats": 4,
+  "data.duplicate_rows": 5,
+  "data.heaping_vanishes": 2,
+  "data.repeated_block": 9,
+  "data.sort_anomaly": 4,
+  "data.uniform_generator": 5,
+  "signal.noise_clone": 2
+ },
+ "planted": {
+  "cells_copied": {
+   "caught": 183,
+   "cases": 273,
+   "recall": 0.6703,
+   "ci": [
+    0.6125,
+    0.7234
+   ]
+  },
+  "digits_edited": {
+   "caught": 81,
+   "cases": 110,
+   "recall": 0.7364,
+   "ci": [
+    0.6471,
+    0.8097
+   ]
+  },
+  "rows_moved": {
+   "caught": 252,
+   "cases": 293,
+   "recall": 0.8601,
+   "ci": [
+    0.8157,
+    0.8951
+   ]
+  },
+  "noise_shared": {
+   "caught": 300,
+   "cases": 300,
+   "recall": 1.0,
+   "ci": [
+    0.9874,
+    1.0
+   ]
+  },
+  "rows_copied": {
+   "caught": 133,
+   "cases": 140,
+   "recall": 0.95,
+   "ci": [
+    0.9004,
+    0.9756
+   ]
+  },
+  "random_column": {
+   "caught": 144,
+   "cases": 163,
+   "recall": 0.8834,
+   "ci": [
+    0.8251,
+    0.9241
+   ]
+  }
+ }
+}

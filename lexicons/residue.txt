@@ -1,0 +1,61 @@
+# Text that chat assistants leave behind. strong: almost never written by a person in a paper.
+strong	as an ai language model
+strong	as a large language model, i
+strong	as an ai assistant, i
+strong	as an ai, i
+strong	i'm sorry, but i can't
+strong	i'm sorry, but i cannot
+strong	i am sorry, but i cannot
+strong	i cannot fulfill this request
+strong	i can't fulfill this request
+strong	i don't have access to real-time
+strong	i do not have access to real-time
+strong	my knowledge cutoff
+strong	as of my last knowledge update
+strong	as of my last update in
+strong	as of my knowledge cutoff
+strong	i don't have personal opinions
+strong	regenerate response
+strong	oaicite
+strong	contentreference[
+strong	citeturn0
+strong	turn0search
+strong	turn0view
+strong	[oai_citation
+strong	utm_source=chatgpt.com
+strong	utm_source=openai
+strong	attached_file:
+strong	grok_render_citation
+strong	certainly! here is
+strong	certainly! here are
+strong	certainly! here's
+strong	sure! here is
+strong	sure! here's
+strong	sure, here is a revised
+strong	of course! here is
+strong	here is a possible introduction for your topic
+strong	here is a revised version of
+strong	here's a revised version of
+strong	here is the revised paragraph
+strong	here is the rewritten
+strong	here's a rephrased version
+strong	here is a more formal version
+strong	would you like me to
+strong	let me know if you'd like
+strong	let me know if you would like
+strong	feel free to customize
+strong	feel free to modify this
+strong	please note that as an ai
+strong	note that i have maintained the original
+strong	i hope this helps! let me know
+strong	if you have any further questions, feel free
+strong	it is important to consult multiple sources and
+weak	certainly, here is
+weak	certainly, here are
+weak	i hope this helps
+weak	is there anything else you would like
+weak	in summary, the management of bilateral iatrogenic
+weak	[insert
+weak	[your name]
+weak	[your institution]
+weak	<insert

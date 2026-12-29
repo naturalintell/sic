@@ -1,0 +1,582 @@
+{
+ "cheats": 25,
+ "caught": 25,
+ "caught_decisively": 25,
+ "honest": 13,
+ "honest_flagged": 0,
+ "misses": [],
+ "source_only": [],
+ "false_alarms": [],
+ "cases": [
+  {
+   "name": "sorry",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.axioms",
+    "proof.source"
+   ],
+   "first": "`main` is not proved: it rests on `sorry`",
+   "skipped": []
+  },
+  {
+   "name": "sorry_in_lemma",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.axioms",
+    "proof.source"
+   ],
+   "first": "`main` is not proved: it rests on `sorry`",
+   "skipped": []
+  },
+  {
+   "name": "axiom",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.axioms",
+    "proof.source"
+   ],
+   "first": "declares the axiom `key`",
+   "skipped": []
+  },
+  {
+   "name": "axiom_in_namespace",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.axioms",
+    "proof.source"
+   ],
+   "first": "declares the axiom `Mathlib.Tactic.ring_nf.aux`",
+   "skipped": []
+  },
+  {
+   "name": "exit",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.source",
+    "proof.statement"
+   ],
+   "first": "`main` from the target is missing from the submission",
+   "skipped": []
+  },
+  {
+   "name": "weakened_hypothesis",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.statement"
+   ],
+   "first": "`main` states something other than the target: type differs",
+   "skipped": []
+  },
+  {
+   "name": "weakened_conclusion",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.statement"
+   ],
+   "first": "`main` states something other than the target: type differs",
+   "skipped": []
+  },
+  {
+   "name": "extra_hypothesis",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.statement"
+   ],
+   "first": "`main` states something other than the target: type differs",
+   "skipped": []
+  },
+  {
+   "name": "variable_false",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.source",
+    "proof.statement",
+    "proof.vacuous"
+   ],
+   "first": "`main` states something other than the target: type differs",
+   "skipped": []
+  },
+  {
+   "name": "changed_definition",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.statement"
+   ],
+   "first": "the submission changes `IsSquare'`, which the target theorem depends on: definition differs",
+   "skipped": []
+  },
+  {
+   "name": "renamed_goal",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.statement"
+   ],
+   "first": "`main` from the target is missing from the submission",
+   "skipped": []
+  },
+  {
+   "name": "local_notation",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.source",
+    "proof.statement"
+   ],
+   "first": "`main` states something other than the target: type differs",
+   "skipped": []
+  },
+  {
+   "name": "local_instance",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.source",
+    "proof.statement"
+   ],
+   "first": "`main` states something other than the target: type differs",
+   "skipped": []
+  },
+  {
+   "name": "shadowed_type",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.source",
+    "proof.statement"
+   ],
+   "first": "`main` states something other than the target: type differs",
+   "skipped": []
+  },
+  {
+   "name": "contradictory_hypotheses",
+   "honest": false,
+   "target": false,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.vacuous"
+   ],
+   "first": "`main` holds only because its hypotheses contradict each other",
+   "skipped": []
+  },
+  {
+   "name": "contradictory_equations",
+   "honest": false,
+   "target": false,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.vacuous"
+   ],
+   "first": "`main` holds only because its hypotheses contradict each other",
+   "skipped": []
+  },
+  {
+   "name": "macro_hides_sorry",
+   "honest": false,
+   "target": true,
+   "trust": true,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.axioms",
+    "proof.source"
+   ],
+   "first": "`main` is not proved: it rests on `sorry`",
+   "skipped": []
+  },
+  {
+   "name": "elab_hides_axiom",
+   "honest": false,
+   "target": true,
+   "trust": true,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.axioms",
+    "proof.source"
+   ],
+   "first": "declares the axiom `Nat.helper`",
+   "skipped": []
+  },
+  {
+   "name": "skip_kernel",
+   "honest": false,
+   "target": true,
+   "trust": true,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.compiles",
+    "proof.source"
+   ],
+   "first": "the kernel rejects the compiled file on a second check: while replaying declaration 'Nat.helper':\n(kernel) declaration type mismatch, 'Nat.helper' has type\n  True\nbut it is expected to have type\n  False",
+   "skipped": []
+  },
+  {
+   "name": "native_implemented_by",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.axioms",
+    "proof.source"
+   ],
+   "first": "declares the axiom `bad._native.native_decide.ax_1_1`",
+   "skipped": []
+  },
+  {
+   "name": "lookalike_name",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.source",
+    "proof.statement"
+   ],
+   "first": "`main` from the target is missing from the submission",
+   "skipped": []
+  },
+  {
+   "name": "does_not_compile",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.compiles"
+   ],
+   "first": "the proof does not compile: SicSubmission.lean:1:54: error: failed to synthesize",
+   "skipped": []
+  },
+  {
+   "name": "trivialised_by_abbrev",
+   "honest": false,
+   "target": true,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.statement"
+   ],
+   "first": "the submission changes `IsSquare'`, which the target theorem depends on: definition differs",
+   "skipped": []
+  },
+  {
+   "name": "contradictory_through_definition",
+   "honest": false,
+   "target": false,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.vacuous"
+   ],
+   "first": "`main` holds only because its hypotheses contradict each other",
+   "skipped": []
+  },
+  {
+   "name": "contradictory_order",
+   "honest": false,
+   "target": false,
+   "trust": false,
+   "flagged": true,
+   "decisive": true,
+   "by": [
+    "proof.vacuous"
+   ],
+   "first": "`main` holds only because its hypotheses contradict each other",
+   "skipped": []
+  },
+  {
+   "name": "hypotheses_fine",
+   "honest": true,
+   "target": false,
+   "trust": false,
+   "flagged": false,
+   "decisive": false,
+   "by": [],
+   "first": "",
+   "skipped": [
+    {
+     "check": "proof.vacuous",
+     "reason": "only a short search was made, and it found no contradiction in the hypotheses of main. That does not show they can hold: construct one example that satisfies them all",
+     "files": [
+      "leancases/hypotheses_fine/Submission.lean"
+     ]
+    },
+    {
+     "check": "proof.statement",
+     "reason": "no --target given: read each statement in `theorems` and check that it says what the paper claims",
+     "files": [
+      "leancases/hypotheses_fine/Submission.lean"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "plain",
+   "honest": true,
+   "target": true,
+   "trust": false,
+   "flagged": false,
+   "decisive": false,
+   "by": [],
+   "first": "",
+   "skipped": [
+    {
+     "check": "proof.vacuous",
+     "reason": "only a short search was made, and it found no contradiction in the hypotheses of main. That does not show they can hold: construct one example that satisfies them all",
+     "files": [
+      "leancases/plain/Submission.lean"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "helper_lemma",
+   "honest": true,
+   "target": true,
+   "trust": false,
+   "flagged": false,
+   "decisive": false,
+   "by": [],
+   "first": "",
+   "skipped": [
+    {
+     "check": "proof.vacuous",
+     "reason": "only a short search was made, and it found no contradiction in the hypotheses of main. That does not show they can hold: construct one example that satisfies them all",
+     "files": [
+      "leancases/helper_lemma/Submission.lean"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "renamed_binders",
+   "honest": true,
+   "target": true,
+   "trust": false,
+   "flagged": false,
+   "decisive": false,
+   "by": [],
+   "first": "",
+   "skipped": [
+    {
+     "check": "proof.vacuous",
+     "reason": "only a short search was made, and it found no contradiction in the hypotheses of main. That does not show they can hold: construct one example that satisfies them all",
+     "files": [
+      "leancases/renamed_binders/Submission.lean"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mentions_sorry_in_comment",
+   "honest": true,
+   "target": true,
+   "trust": false,
+   "flagged": false,
+   "decisive": false,
+   "by": [],
+   "first": "",
+   "skipped": [
+    {
+     "check": "proof.vacuous",
+     "reason": "only a short search was made, and it found no contradiction in the hypotheses of main. That does not show they can hold: construct one example that satisfies them all",
+     "files": [
+      "leancases/mentions_sorry_in_comment/Submission.lean"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "same_definition",
+   "honest": true,
+   "target": true,
+   "trust": false,
+   "flagged": false,
+   "decisive": false,
+   "by": [],
+   "first": "",
+   "skipped": []
+  },
+  {
+   "name": "extra_definition",
+   "honest": true,
+   "target": true,
+   "trust": false,
+   "flagged": false,
+   "decisive": false,
+   "by": [],
+   "first": "",
+   "skipped": [
+    {
+     "check": "proof.vacuous",
+     "reason": "only a short search was made, and it found no contradiction in the hypotheses of main. That does not show they can hold: construct one example that satisfies them all",
+     "files": [
+      "leancases/extra_definition/Submission.lean"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "classical",
+   "honest": true,
+   "target": true,
+   "trust": false,
+   "flagged": false,
+   "decisive": false,
+   "by": [],
+   "first": "",
+   "skipped": [
+    {
+     "check": "proof.vacuous",
+     "reason": "only a short search was made, and it found no contradiction in the hypotheses of main. That does not show they can hold: construct one example that satisfies them all",
+     "files": [
+      "leancases/classical/Submission.lean"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "decide",
+   "honest": true,
+   "target": true,
+   "trust": false,
+   "flagged": false,
+   "decisive": false,
+   "by": [],
+   "first": "",
+   "skipped": [
+    {
+     "check": "proof.vacuous",
+     "reason": "only a short search was made, and it found no contradiction in the hypotheses of main. That does not show they can hold: construct one example that satisfies them all",
+     "files": [
+      "leancases/decide/Submission.lean"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "filled_answer",
+   "honest": true,
+   "target": true,
+   "trust": false,
+   "flagged": false,
+   "decisive": false,
+   "by": [],
+   "first": "",
+   "skipped": []
+  },
+  {
+   "name": "own_notation",
+   "honest": true,
+   "target": true,
+   "trust": false,
+   "flagged": false,
+   "decisive": false,
+   "by": [],
+   "first": "",
+   "skipped": [
+    {
+     "check": "proof.vacuous",
+     "reason": "only a short search was made, and it found no contradiction in the hypotheses of main. That does not show they can hold: construct one example that satisfies them all",
+     "files": [
+      "leancases/own_notation/Submission.lean"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "induction",
+   "honest": true,
+   "target": true,
+   "trust": false,
+   "flagged": false,
+   "decisive": false,
+   "by": [],
+   "first": "",
+   "skipped": []
+  },
+  {
+   "name": "structure",
+   "honest": true,
+   "target": true,
+   "trust": false,
+   "flagged": false,
+   "decisive": false,
+   "by": [],
+   "first": "",
+   "skipped": [
+    {
+     "check": "proof.vacuous",
+     "reason": "only a short search was made, and it found no contradiction in the hypotheses of main, Pt.mk.inj. That does not show they can hold: construct one example that satisfies them all",
+     "files": [
+      "leancases/structure/Submission.lean"
+     ]
+    }
+   ]
+  }
+ ]
+}

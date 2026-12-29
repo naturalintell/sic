@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: If you use Sic in your work, please cite it.
+title: "Sic: research fraud detection"
+abstract: >-
+  An open-source toolkit with 81 checks for research papers, datasets, figures, code and formal proofs. Findings that a
+  printed number is impossible are proved in Lean.
+type: software
+authors:
+  - name: Natural Intelligence
+    website: https://natural.inc/
+version: 0.2.0
+date-released: 2026-12-29
+license: Apache-2.0
+url: https://natural.inc/sic/
+repository-code: https://github.com/naturalintell/sic
+keywords: [research integrity, scientific fraud, statistics, image forensics, peer review, formal verification]
