@@ -5,7 +5,7 @@ import glob, json, os, re, subprocess, sys
 exe = os.path.abspath(sys.argv[1]); os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 out = lambda *a, **k: json.loads(subprocess.run([exe, *a], capture_output=True, text=True, **k).stdout)
 ids = {c["id"] for c in out("list")}; fam = {i.split(".")[0] for i in ids} | {"lean"}; bad = []
-docs = glob.glob("*.md") + glob.glob("docs/*.md") + glob.glob("playbooks/*.md") + glob.glob(".claude/skills/*/*.md") + ["bench/README.md"]
+docs = glob.glob("*.md") + glob.glob("docs/*.md") + glob.glob("examples/*.md") + glob.glob("playbooks/*.md") + glob.glob(".claude/skills/*/*.md") + ["bench/README.md"]
 n = 0
 for p in docs:
     s = open(p, encoding="utf-8").read()

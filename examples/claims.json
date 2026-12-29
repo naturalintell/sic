@@ -48,10 +48,12 @@
  {
   "check": "arts.anachronism",
   "input": {
-   "label": "Portrait of a man",
-   "claimed_year": 1650,
+   "label": "Harbour at Night, signed 1889",
+   "claimed_year": 1889,
    "found": [
     "titanium white",
+    "phthalocyanine blue",
+    "vermilion",
     "lead white"
    ]
   }

@@ -4,7 +4,7 @@ Lean is used for two different jobs.
 
 ## 1. Proving that a printed number is impossible
 
-When a check says that no dataset can produce a mean, it has searched every possibility. A bug in that search
+When a check says that no test result can produce a set of scores, it has searched every possibility. A bug in that search
 would accuse someone wrongly. For the findings below the Rust program also writes a Lean theorem that states
 the impossibility, and the Lean kernel checks it. The kernel does not depend on the Rust code.
 
@@ -17,7 +17,7 @@ the impossibility, and the Lean kernel checks it. The kernel does not depend on 
 | `math.arithmetic`, `math.counterexample` | the two sides differ, or this value breaks the claim | [Arith.lean](../lean/Sic/Arith.lean) |
 
 ```bash
-bin/sic check stats.grim --certify --json '{"mean":"3.48","n":20}'
+bin/sic check ml.metrics --certify --json '{"positives":300,"negatives":400,"recall":"0.95","precision":"0.90","accuracy":"0.914"}'
 ```
 
 - Rounding is generous: a value counts as possible if any common rounding rule could have printed it.
@@ -34,8 +34,11 @@ A file that compiles does not always prove what it claims. `lean-audit` compiles
 each theorem rests on, and compares the statement with the one you expected.
 
 ```bash
-bin/sic lean-audit submission.lean --target target.lean
+bin/sic lean-audit examples/goldbach.lean --target examples/goldbach_statement.lean
 ```
+
+This example compiles without errors and seems to prove Goldbach's conjecture. One character in its definition of a
+prime was changed.
 
 | Check | Catches |
 |---|---|

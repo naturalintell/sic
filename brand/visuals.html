@@ -1,11 +1,11 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Sic visuals</title>
-<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-body{--ink:#141414;--mute:#5c5c59;--rule:#dcdcd8;--red:#d7261e;--base:#8c8c88;--card:#f5f5f3;font:24px/1.4 "IBM Plex Sans",sans-serif;color:var(--ink);width:1280px}
-body.dark{--ink:#f2f2f0;--mute:#a9a9a5;--rule:#34343a;--red:#f0483e;--base:#8f8f8b;--card:#1b1f27}
+body{--ink:#141414;--mute:#5c5c59;--rule:#dcdcd8;--red:#d7261e;--base:#8c8c88;--card:#ebebe7;--bg:#fff;font:24px/1.4 "IBM Plex Sans",sans-serif;color:var(--ink);width:1280px}
+body.dark{--ink:#f2f2f0;--mute:#a9a9a5;--rule:#34343a;--red:#f0483e;--base:#8f8f8b;--card:#1f242d;--bg:#12161d}
 section{width:1280px;position:relative}
 .serif{font-family:"STIX Two Text",serif}
 .sic{color:var(--red);font:italic 600 .92em "STIX Two Text",serif;white-space:nowrap}.sic b{font-style:normal;font-weight:600}
@@ -15,19 +15,20 @@ svg text{fill:var(--ink);font-family:"IBM Plex Sans",sans-serif}svg .m{fill:var(
 .poster .left{position:absolute;left:72px;width:600px}
 .poster h1{font:600 80px/1.02 "STIX Two Text",serif;letter-spacing:-.01em;margin:44px 0 22px}
 .poster p{font-size:27px;line-height:1.38}
-.page{position:absolute;background:#fff;color:#141414;width:600px;padding:50px 54px;transform:rotate(-3deg);box-shadow:26px 26px 0 #a81710;font:25px/1.62 "STIX Two Text",serif}
-.page table{width:100%;border-collapse:collapse;margin:10px 0 26px;border-block:2px solid #141414}
-.page th{font-weight:600;text-align:left;border-bottom:1px solid #141414}.page td,.page th{padding:5px 0}.page td:nth-child(2),.page th:nth-child(2){width:15%}.page td:nth-child(3),.page th:nth-child(3){width:30%}.page td:nth-child(4),.page th:nth-child(4){width:16%}
-.page u{text-decoration:underline;text-decoration-color:#d7261e;text-decoration-thickness:3px;text-underline-offset:5px}
-.page small{font:17px "IBM Plex Sans",sans-serif;color:#5c5c59}
+.cells{position:absolute}.lift{transform-box:view-box;transform-origin:535px 499.5px}
+svg .m{fill:var(--mute)}svg .mark{fill:var(--red);font-family:"STIX Two Text",serif;font-weight:600}svg .serif{font-family:"STIX Two Text",serif}svg .mono{font-family:"IBM Plex Mono",monospace;white-space:pre}
+.poster .mark{fill:#d7261e}
+/* exhibits */
+.case{width:640px;height:566px;padding:26px 28px;border:1.5px solid var(--rule);border-radius:12px;background:var(--bg)}
+.case small{font-size:19px;color:var(--mute)}.case h2{font:600 32px/1.2 "STIX Two Text",serif;margin:2px 0 18px}.case .ex{display:block;width:581px}.case p{font-size:20px;line-height:1.4;margin-top:20px}
 /* numbers */
 #numbers .row{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:6px 0}
 #numbers b{display:block;font-weight:600;font-size:72px;line-height:1;letter-spacing:-.02em;margin-bottom:12px}#numbers span{display:block;font-size:23px;line-height:1.35;color:var(--mute)}
-#match .row{display:grid;grid-template-columns:1fr 1fr;gap:28px}#match svg{display:block;width:100%;border-radius:8px}#match p{margin-top:12px;font-size:24px}
 /* tiers */
 #tiers .row{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:end;padding:8px 0}
 #tiers i{display:block;border-radius:4px 4px 0 0}
 #tiers b{display:block;font-weight:600;font-size:26px;margin:16px 0 4px}#tiers span{font-size:21px;line-height:1.35;color:var(--mute);display:block;height:86px}
+#proof .row{display:grid;grid-template-columns:600px 1fr;gap:56px;align-items:center;margin-bottom:26px}#proof .row p{font-size:27px;line-height:1.42}#proof .row p+p{margin-top:20px}#proof .row b{font-weight:600}
 #proof .code{background:var(--card);border-radius:10px;padding:26px 30px;font:500 21.5px/1.6 "IBM Plex Mono",monospace;margin-top:8px;white-space:pre}
 #proof .ok{display:flex;gap:12px;align-items:center;margin-top:20px;font-weight:600;font-size:25px}
 </style>
@@ -37,29 +38,24 @@ svg text{fill:var(--ink);font-family:"IBM Plex Sans",sans-serif}svg .m{fill:var(
 <section id="proof"></section>
 <section id="numbers"></section>
 <section id="results"></section>
-<section id="match"></section>
+<section id="cases" style="display:contents"></section>
 <section id="figures"></section>
 <section id="tiers"></section>
+<script src="cases.js"></script>
+<script src="exhibits.js"></script>
 <script>
 const q=new URLSearchParams(location.search);if(q.get('t')=='dark')document.body.className='dark'
 const $=s=>document.querySelector(s),sic='<span class="sic"><b>[</b>sic<b>]</b></span>'
-const page=`<div class="page"><b>Table 1.</b> Trust after a snack, 1 to 7
-<table><tr><th>Group<th>n<th>Mean<th>SD<tr><td>Snack<td>28<td style="white-space:nowrap"><u>5.19</u> ${sic}<td>1.34<tr><td>Control<td>27<td>3.48<td>1.21</table>
-Of the 52 participants, 24 (<u>47.0%</u>&nbsp;${sic}) were women. Snackers trusted strangers more, t(28)&nbsp;=&nbsp;2.20, <u>p&nbsp;=&nbsp;.001</u>&nbsp;${sic}. In total 12&nbsp;×&nbsp;34&nbsp;=&nbsp;<u>418</u>&nbsp;${sic} ratings were collected.<br><small>Invented example paper</small></div>`
-const poster=(top,pt,pl)=>`<div class="left" style="top:${top}px"><img src="../assets/logo-white.svg" height="112" alt=""><h1>Research fraud detection</h1><p>81 checks for papers, data, figures, code and proofs. Impossible numbers are proved in Lean.</p></div><div style="position:absolute;left:${pl}px;top:${pt}px">${page}</div>`
-$('#banner').innerHTML=poster(84,40,716);$('#social').innerHTML=poster(104,60,716)
-// why 3.48 is impossible
-{const x=v=>90+(v-3.4)/.2*1100,y=112
-let s=`<svg width="1280" height="196" viewBox="0 0 1280 196"><line x1="50" x2="1230" y1="${y}" y2="${y}" stroke="var(--rule)" stroke-width="2"/>`
-for(const v of [3.40,3.45,3.50,3.55,3.60])s+=`<circle cx="${x(v)}" cy="${y}" r="11" fill="var(--ink)"/><text x="${x(v)}" y="${y+52}" text-anchor="middle" font-size="27">${v.toFixed(2)}</text>`
-s+=`<line x1="${x(3.48)}" x2="${x(3.48)}" y1="58" y2="${y+20}" stroke="var(--red)" stroke-width="4"/><text x="${x(3.48)}" y="40" text-anchor="middle" font-size="42" style="font-family:'STIX Two Text';font-weight:600">3.48 <tspan fill="var(--red)">[<tspan font-style="italic">sic</tspan>]</tspan></text></svg>`
-$('#proof').innerHTML=`<p style="font-size:27px;margin-bottom:14px">20 people answer in whole numbers. These are the only averages they can have near 3.48:</p>${s}<div class="code">theorem finding : ¬ ∃ xs : List Int,
-    (xs.length : Int) = 20 ∧ Rounds 348 100 xs.sum 20 :=
-  grim_refute (by decide) (by decide +kernel)</div><p class="ok"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="var(--red)"/><path d="M10 17.5l5 5 9-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Accepted by the Lean kernel</p>`}
+const poster=(top,ct,w,at)=>`<div class="left" style="top:${top}px"><img src="../assets/logo-white.svg" height="112" alt=""><h1>Research fraud detection</h1><p>81 checks for papers, data, figures, code and proofs. Impossible numbers are proved in Lean.</p></div><div style="position:absolute;left:${1280-w-34}px;top:${ct}px;width:${w}px">${cells('../examples/',at)}</div>`
+window.banner=at=>{$('#banner').innerHTML=poster(84,26,592,at);$('#banner .cells').style.width='592px'}
+banner(1);$('#social').innerHTML=poster(104,40,606,1);$('#social .cells').style.width='606px'
+$('#cases').innerHTML=EXHIBITS(CASES).map(([f,t,d,x],i)=>`<div class="case" id="case${i+1}"><small>${f}</small><h2>${t}</h2>${x}<p>${d}</p></div>`).join('')
+// three scores that exclude each other, and the theorem that says so
+$('#proof').innerHTML=`<div class="row">${scores()}<div><p>A classifier is tested on 300 positive and 400 negative cases. The paper prints recall <b>.95</b>, precision <b>.90</b> and accuracy <b>.914</b>.</p><p>The test could have come out in 120,701 ways. <b>None of them gives all three.</b> ${sic}</p></div></div><div class="code">theorem finding : ¬ ∃ tp tn : Nat, Realizes { sens := some ⟨95, 100, 1⟩,
+    prec := some ⟨90, 100, 1⟩, acc := some ⟨914, 1000, 1⟩ } 300 400 tp tn :=
+  confusion_refute (by decide +kernel)</div><p class="ok"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="var(--red)"/><path d="M10 17.5l5 5 9-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Accepted by the Lean kernel</p>`
 // headline numbers
-$('#numbers').innerHTML='<div class="row">'+[['81','checks, from psychology to physics to art history'],['180','full papers read per second, on four cores'],['0','false alarms on 4,500 correct scores, percentages and totals'],['20,000','random cases where the Rust search and the proved Lean checker agree']].map(([n,d])=>`<div><b>${n}</b><span>${d}</span></div>`).join('')+'</div>'
-// a copied region, found although it was turned
-$('#match').innerHTML='<div class="row">'+[['field_treated.png',[94,65,269,221],'“Treated” (invented example)'],['field_untreated.png',[154,99,310,274],'“Untreated”: the same cells, turned 90°']].map(([f,[a,b,c,d],t])=>`<div><svg viewBox="0 0 420 320"><image href="../examples/${f}" width="420" height="320"/><rect x="${a}" y="${b}" width="${c-a}" height="${d-b}" fill="#d7261e" fill-opacity=".1" stroke="#d7261e" stroke-width="3.5"/></svg><p>${t}</p></div>`).join('')+'</div>'
+$('#numbers').innerHTML='<div class="row">'+[['81','checks, from psychology to physics to art history'],['180','full papers read per second, on four cores'],['0','false alarms on 4,500 correct scores, percentages and totals'],['18 of 18','hidden prompts to AI reviewers found in arXiv papers']].map(([n,d])=>`<div><b>${n}</b><span>${d}</span></div>`).join('')+'</div>'
 // caught against false alarms
 {const R=[['Hidden prompts to AI reviewers, in arXiv PDFs',18,18,0,196],['Cheating Lean proofs',13,13,0,6],['Impossible F tests in published papers',12,12,0,15],['References with another paper’s DOI',20,20,0,300],['Altered classifier scores',1476,1500,0,1500],['Altered percentages',1474,1500,0,1500],['Altered table totals',1470,1500,0,1500],['Rows copied inside datasets',133,140,84,1925],['Wrong claims from other fields, blind',58,68,3,68]]
 const L=640,W=520,h=58,x=p=>L+p*W,H=R.length*h+96;let s=`<svg width="1280" height="${H}" viewBox="0 0 1280 ${H}"><text class="m" x="${L-34}" y="26" text-anchor="end" font-size="23">Cases</text><circle cx="${L+8}" cy="18" r="10" fill="var(--base)"/><text x="${L+28}" y="26" font-size="23">False alarms</text><circle cx="${L+206}" cy="18" r="10" fill="var(--red)"/><text x="${L+226}" y="26" font-size="23">Caught</text>`

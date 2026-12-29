@@ -107,3 +107,22 @@ fn every_template_is_accepted_by_the_kernel() {
     }
     assert!(certified >= 20, "only {certified} certificates");
 }
+
+/// The example compiles, but one character in its definition of a prime was changed.
+#[test]
+fn a_false_proof_of_goldbach_is_caught() {
+    let o = Command::new(env!("CARGO_BIN_EXE_sic"))
+        .args(["lean-audit", "examples/goldbach.lean", "--target"])
+        .arg("examples/goldbach_statement.lean")
+        .output()
+        .unwrap();
+    let j: serde_json::Value = serde_json::from_slice(&o.stdout).unwrap();
+    if j["coverage"]["ran"]["proof.compiles"].is_null() {
+        eprintln!("Lean is not installed: skipped");
+        return;
+    }
+    let f = j["findings"].as_array().unwrap();
+    assert_eq!(f.len(), 1, "{j}");
+    assert_eq!(f[0]["check"], "proof.statement");
+    assert!(f[0]["claim"].as_str().unwrap().contains("IsPrime"));
+}
