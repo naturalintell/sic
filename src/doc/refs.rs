@@ -7,7 +7,9 @@ use serde_json::{Value, json};
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::sync::{LazyLock, Mutex};
-use std::time::{Duration, Instant};
+#[cfg(not(target_family = "wasm"))]
+use std::time::Duration;
+use std::time::Instant;
 
 macro_rules! re {
     ($n:ident, $p:expr) => {
@@ -653,8 +655,9 @@ fn fits(w: &Value, title: &str, raw: &str, searched: bool) -> f64 {
 /// Crossref and arXiv are free services run for everyone: ask in batches, one request at a time, and keep
 /// to the pace they state.
 pub struct Online {
-    agent: ureq::Agent,
+    agent: crate::net::Agent,
     /// Earliest time of the next request, to Crossref, arXiv and doi.org
+    #[cfg_attr(target_family = "wasm", allow(dead_code))]
     next: [Mutex<Option<Instant>>; 3],
     /// doi.org did not answer once: do not wait for it on every reference
     no_doi_org: AtomicBool,
@@ -701,6 +704,15 @@ fn enc(s: &str) -> String {
 }
 
 impl Online {
+    #[cfg(target_family = "wasm")]
+    fn get(&self, url: &str) -> Result<(u16, String), String> {
+        let () = self.agent;
+        match crate::net::ask(url) {
+            Ok((0, _)) => Err("no answer".into()),
+            r => r.map_err(|e| e.to_string()),
+        }
+    }
+    #[cfg(not(target_family = "wasm"))]
     fn get(&self, url: &str) -> Result<(u16, String), String> {
         const TRIES: u32 = 4;
         let arxiv = url.starts_with(&self.arxiv);

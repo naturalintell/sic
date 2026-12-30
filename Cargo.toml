@@ -37,9 +37,12 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 sha2 = "0.10"
 unicode-normalization = "0.1"
-ureq = { version = "3", features = ["platform-verifier"] }
 walkdir = "2"
 zip = { version = "9", default-features = false, features = ["deflate"] }
+
+# The browser build (web/) has no network
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+ureq = { version = "3", features = ["platform-verifier"] }
 
 [profile.release]
 opt-level = 3

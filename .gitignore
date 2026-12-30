@@ -5,3 +5,4 @@ lean/.lake/
 __pycache__/
 .DS_Store
 /bench/data/
+/web/dist/
