@@ -4,8 +4,6 @@ Checks were tuned on one half of the items and scored on the other. "Caught" and
 at severity medium or above. Each test scores one kind of check. Raw output is in [bench/results](../bench/results), and
 [bench/README.md](../bench/README.md) says how to run it.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/results-dark.png"><img src="../assets/results.png" alt="Share of cases caught, next to the share of false alarms, for nine tests. The numbers are in the table below."></picture>
-
 | Test | Caught | False alarms |
 |---|---|---|
 | Hidden prompts to AI reviewers, in real arXiv PDFs | 18 of 18 | 0 of 196 PDFs |
@@ -35,8 +33,6 @@ The F tests come from the "pizza" papers, four articles by one laboratory
 
 A patch was copied in a real figure, then turned, mirrored, rescaled, blurred, recoloured or covered with noise, pasted
 elsewhere and saved as JPEG.
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/figures-dark.png"><img src="../assets/figures.png" alt="Copied patches found, of 180: Sic 106, ORB with RANSAC 38. Clean papers wrongly flagged, of 200: Sic 13, ORB with RANSAC 196."></picture>
 
 | Method | Copies found | Clean papers flagged |
 |---|---|---|

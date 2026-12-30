@@ -80,7 +80,7 @@ Output is JSON on stdout. Errors are JSON too, and say what to change.
 - **`triage`** sums it up: `strong_signals`, `needs_review`, `minor_signals`, `no_signals`.
 - **`coverage.skipped`: what did not run, and why.** "No findings" means nothing for a check listed here.
 - **`guidance`**, once per check: what it means, innocent explanations, how to verify, and
-  `fires_on_clean_controls`, the measured rate on ordinary papers and data.
+  `fires_on_clean_controls`, the measured rate on ordinary papers and data. Checks without it have no measured rate yet.
 
 In tables, `rows` are line numbers in the file (the header is line 1), and `row_names` gives each row's own ID.
 
@@ -109,7 +109,7 @@ For each finding you confirmed:
 
 1. **Claim and place:** the number or passage as printed, with page, table or cell.
 2. **What is wrong:** the finding, in your own words.
-3. **Strength:** its tier, and the rate on clean controls.
+3. **Strength:** its tier, and the rate on clean controls where there is one.
 4. **How you verified it,** and which innocent explanations remain.
 5. **What would settle it:** usually the raw data, the original image, or a rerun.
 
@@ -122,3 +122,6 @@ Then add what you checked without result, what you could not check, the file has
 `src/`, their descriptions in `src/registry.rs`, the proofs in `lean/`, and the benchmark in `bench/`
 (see `bench/README.md`; tune on `dev`, score on `test`). New checks need a built-in example, a clean
 control and a measured false-alarm rate.
+
+`web/build.sh` compiles the same program to WebAssembly for the tools on [natural.inc/sic](https://natural.inc/sic/) and
+[Hugging Face](https://huggingface.co/spaces/naturalinc/sic). The README pictures come from `brand/render.js`.
